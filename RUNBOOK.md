@@ -80,8 +80,9 @@ thing.
    - **rgb_lib_version**: leave the text box **empty**
    - **source_repo**: leave the dropdown on its default (`rgb-lib`) —
      ignored in this mode either way
-   - **branch**: leave the text box **empty** (it auto-fills to
-     `release/upstream`)
+   - **branch**: leave the text box **empty** (uses the branch selected in
+     **Use workflow from**) or enter `release/upstream`. A different branch
+     is rejected; scripts and tests always come from the workflow's commit.
    - **source_sha**: paste the 40-character commit hash from Step 1
    - **tag**: type the tag name you picked in Step 3 (e.g.
      `v0.3.0-beta.8-upstream-dev-bfa.2`)

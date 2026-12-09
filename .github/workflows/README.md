@@ -46,9 +46,12 @@ It's triggered via `workflow_dispatch` with two inputs:
 When `source_sha` is set, the `mode` job routes the whole run to this path
 and skips `generate`/`build`/`release` (the download-mode jobs):
 
-1. `sub-meta` validates branch, full source SHA and tag, and resolves one
-   immutable target-branch commit for all subsequent jobs. A concurrent branch
-   update makes the final non-force push fail; rerun from the new head.
+1. `sub-meta` validates the full source SHA and tag and requires the destination
+   branch to match **Use workflow from** (empty means that selected branch).
+   All build, test and finalization checkouts use `github.sha`, the immutable
+   dispatch commit. Inputs cannot select a different revision of release scripts.
+   A concurrent branch update makes the final non-force push fail; rerun from
+   the new head.
 2. `sub-bindings` checks out `release/upstream` with the submodule, pins
    `rgb-lib` to `source_sha`, and generates `rgb_lib.go` / `rgb_lib.h` —
    **note**: this must run with `working-directory:

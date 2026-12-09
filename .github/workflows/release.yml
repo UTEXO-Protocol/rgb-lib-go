@@ -21,7 +21,7 @@ on:
           - rgb-lib
           - rgb-lib-bfa
       branch:
-        description: 'Branch to commit bindings to (auto-selected if empty)'
+        description: 'Destination branch (source-build mode: must match Use workflow from; empty = selected branch)'
         required: false
         type: string
       source_sha:
@@ -437,16 +437,25 @@ jobs:
       branch: ${{ steps.ctx.outputs.branch }}
       source_sha: ${{ steps.ctx.outputs.source_sha }}
       tag: ${{ steps.ctx.outputs.tag }}
-      head_sha: ${{ steps.revision.outputs.sha }}
     steps:
       - id: ctx
         shell: bash
         env:
           BRANCH: ${{ inputs.branch }}
+          WORKFLOW_BRANCH: ${{ github.ref_name }}
+          WORKFLOW_REF_TYPE: ${{ github.ref_type }}
           SOURCE_SHA: ${{ inputs.source_sha }}
           TAG: ${{ inputs.tag }}
         run: |
-          BRANCH="${BRANCH:-release/upstream}"
+          if [ "$WORKFLOW_REF_TYPE" != "branch" ]; then
+            echo "::error::Run the source build from a branch, not a tag"
+            exit 1
+          fi
+          BRANCH="${BRANCH:-$WORKFLOW_BRANCH}"
+          if [ "$BRANCH" != "$WORKFLOW_BRANCH" ]; then
+            echo "::error::branch must match the branch selected in Use workflow from"
+            exit 1
+          fi
           git check-ref-format "refs/heads/$BRANCH"
           git check-ref-format "refs/tags/$TAG"
           if [[ ! "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
@@ -456,13 +465,9 @@ jobs:
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ steps.ctx.outputs.branch }}
-          persist-credentials: false
-      - id: revision
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+  # Use the dispatch commit for repository scripts and tests. The source_sha
+  # input selects only rgb-lib, never the release automation itself.
   sub-bindings:
     name: Generate Go bindings (submodule)
     needs: sub-meta
@@ -471,7 +476,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sub-meta.outputs.head_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
           submodules: recursive
 
@@ -553,7 +558,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sub-meta.outputs.head_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
           submodules: recursive
 
@@ -626,7 +631,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sub-meta.outputs.head_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-go@v5
         with:
@@ -660,7 +665,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sub-meta.outputs.head_sha }}
+          ref: ${{ github.sha }}
           submodules: recursive
           fetch-depth: 0
 
