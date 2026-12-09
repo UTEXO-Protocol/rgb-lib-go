@@ -363,7 +363,7 @@ func init() {
 
 func uniffiCheckChecksums() {
 	// Get the bindings contract version from our ComponentInterface
-	bindingsContractVersion := 30
+	bindingsContractVersion := 33
 	// Get the scaffolding contract version by calling the into the dylib
 	scaffoldingContractVersion := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint32_t {
 		return C.ffi_rgblibuniffi_uniffi_contract_version()
@@ -376,7 +376,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_check_indexer_url()
 		})
-		if checksum != 43533 {
+		if checksum != 6978 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_check_indexer_url: UniFFI API checksum mismatch")
 		}
@@ -385,7 +385,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_fill_spv_proofs()
 		})
-		if checksum != 53938 {
+		if checksum != 58252 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_fill_spv_proofs: UniFFI API checksum mismatch")
 		}
@@ -394,7 +394,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_generate_keys()
 		})
-		if checksum != 63042 {
+		if checksum != 49601 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_generate_keys: UniFFI API checksum mismatch")
 		}
@@ -403,7 +403,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_inspect_consignment()
 		})
-		if checksum != 3299 {
+		if checksum != 11580 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_inspect_consignment: UniFFI API checksum mismatch")
 		}
@@ -412,7 +412,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_inspect_fascia()
 		})
-		if checksum != 44439 {
+		if checksum != 42774 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_inspect_fascia: UniFFI API checksum mismatch")
 		}
@@ -421,7 +421,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_restore_backup()
 		})
-		if checksum != 4743 {
+		if checksum != 30172 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_restore_backup: UniFFI API checksum mismatch")
 		}
@@ -430,7 +430,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_restore_keys()
 		})
-		if checksum != 2392 {
+		if checksum != 15673 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_restore_keys: UniFFI API checksum mismatch")
 		}
@@ -439,7 +439,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_func_validate_consignment()
 		})
-		if checksum != 4955 {
+		if checksum != 17186 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_func_validate_consignment: UniFFI API checksum mismatch")
 		}
@@ -484,7 +484,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_backup()
 		})
-		if checksum != 42548 {
+		if checksum != 26968 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_backup: UniFFI API checksum mismatch")
 		}
@@ -502,7 +502,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_blind_receive()
 		})
-		if checksum != 40870 {
+		if checksum != 62560 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_blind_receive: UniFFI API checksum mismatch")
 		}
@@ -511,7 +511,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_burn_init()
 		})
-		if checksum != 26398 {
+		if checksum != 17105 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_burn_init: UniFFI API checksum mismatch")
 		}
@@ -520,7 +520,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_create_utxos_init()
 		})
-		if checksum != 789 {
+		if checksum != 22220 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_create_utxos_init: UniFFI API checksum mismatch")
 		}
@@ -529,7 +529,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_delete_transfers()
 		})
-		if checksum != 48494 {
+		if checksum != 30406 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_delete_transfers: UniFFI API checksum mismatch")
 		}
@@ -538,7 +538,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_export_contract()
 		})
-		if checksum != 8129 {
+		if checksum != 48649 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_export_contract: UniFFI API checksum mismatch")
 		}
@@ -547,7 +547,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_fail_transfers()
 		})
-		if checksum != 55979 {
+		if checksum != 41803 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_fail_transfers: UniFFI API checksum mismatch")
 		}
@@ -556,7 +556,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_finalize_psbt()
 		})
-		if checksum != 5884 {
+		if checksum != 51320 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_finalize_psbt: UniFFI API checksum mismatch")
 		}
@@ -565,7 +565,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_get_address()
 		})
-		if checksum != 56936 {
+		if checksum != 46687 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_get_address: UniFFI API checksum mismatch")
 		}
@@ -574,7 +574,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_get_asset_balance()
 		})
-		if checksum != 14712 {
+		if checksum != 31941 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_get_asset_balance: UniFFI API checksum mismatch")
 		}
@@ -583,7 +583,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_get_asset_metadata()
 		})
-		if checksum != 50236 {
+		if checksum != 5737 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_get_asset_metadata: UniFFI API checksum mismatch")
 		}
@@ -592,7 +592,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_get_btc_balance()
 		})
-		if checksum != 55887 {
+		if checksum != 36332 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_get_btc_balance: UniFFI API checksum mismatch")
 		}
@@ -610,7 +610,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_get_fee_estimation()
 		})
-		if checksum != 65015 {
+		if checksum != 54686 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_get_fee_estimation: UniFFI API checksum mismatch")
 		}
@@ -646,7 +646,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_get_received_mint()
 		})
-		if checksum != 58815 {
+		if checksum != 7377 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_get_received_mint: UniFFI API checksum mismatch")
 		}
@@ -673,7 +673,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_go_online()
 		})
-		if checksum != 1758 {
+		if checksum != 27163 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_go_online: UniFFI API checksum mismatch")
 		}
@@ -682,7 +682,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_hub_info()
 		})
-		if checksum != 13471 {
+		if checksum != 37913 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_hub_info: UniFFI API checksum mismatch")
 		}
@@ -691,7 +691,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_inflate_init()
 		})
-		if checksum != 41188 {
+		if checksum != 27806 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_inflate_init: UniFFI API checksum mismatch")
 		}
@@ -700,7 +700,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_inspect_fascia()
 		})
-		if checksum != 48501 {
+		if checksum != 10761 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_inspect_fascia: UniFFI API checksum mismatch")
 		}
@@ -709,7 +709,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_inspect_psbt()
 		})
-		if checksum != 4385 {
+		if checksum != 23834 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_inspect_psbt: UniFFI API checksum mismatch")
 		}
@@ -718,7 +718,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_cfa()
 		})
-		if checksum != 41547 {
+		if checksum != 47404 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_cfa: UniFFI API checksum mismatch")
 		}
@@ -727,7 +727,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_ifa()
 		})
-		if checksum != 40032 {
+		if checksum != 57494 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_ifa: UniFFI API checksum mismatch")
 		}
@@ -736,7 +736,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_nia()
 		})
-		if checksum != 19531 {
+		if checksum != 61156 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_nia: UniFFI API checksum mismatch")
 		}
@@ -745,7 +745,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_uda()
 		})
-		if checksum != 30952 {
+		if checksum != 13038 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_uda: UniFFI API checksum mismatch")
 		}
@@ -754,7 +754,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_list_assets()
 		})
-		if checksum != 9528 {
+		if checksum != 40125 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_list_assets: UniFFI API checksum mismatch")
 		}
@@ -763,7 +763,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_list_transactions()
 		})
-		if checksum != 59451 {
+		if checksum != 22734 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_list_transactions: UniFFI API checksum mismatch")
 		}
@@ -772,7 +772,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_list_transfers()
 		})
-		if checksum != 11469 {
+		if checksum != 23659 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_list_transfers: UniFFI API checksum mismatch")
 		}
@@ -781,7 +781,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_list_unspents()
 		})
-		if checksum != 40553 {
+		if checksum != 16422 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_list_unspents: UniFFI API checksum mismatch")
 		}
@@ -790,7 +790,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_refresh()
 		})
-		if checksum != 26091 {
+		if checksum != 972 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_refresh: UniFFI API checksum mismatch")
 		}
@@ -799,7 +799,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_respond_to_operation()
 		})
-		if checksum != 62160 {
+		if checksum != 28844 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_respond_to_operation: UniFFI API checksum mismatch")
 		}
@@ -808,7 +808,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_send_btc_init()
 		})
-		if checksum != 36072 {
+		if checksum != 55021 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_send_btc_init: UniFFI API checksum mismatch")
 		}
@@ -817,7 +817,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_send_init()
 		})
-		if checksum != 60658 {
+		if checksum != 54781 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_send_init: UniFFI API checksum mismatch")
 		}
@@ -826,7 +826,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_sync()
 		})
-		if checksum != 33649 {
+		if checksum != 42813 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_sync: UniFFI API checksum mismatch")
 		}
@@ -835,7 +835,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_sync_with_hub()
 		})
-		if checksum != 51360 {
+		if checksum != 30825 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_sync_with_hub: UniFFI API checksum mismatch")
 		}
@@ -844,7 +844,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_witness_receive()
 		})
-		if checksum != 46290 {
+		if checksum != 48449 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_witness_receive: UniFFI API checksum mismatch")
 		}
@@ -880,7 +880,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_abort_pending_vanilla_tx()
 		})
-		if checksum != 13247 {
+		if checksum != 16662 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_abort_pending_vanilla_tx: UniFFI API checksum mismatch")
 		}
@@ -889,7 +889,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_backup()
 		})
-		if checksum != 30471 {
+		if checksum != 64866 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_backup: UniFFI API checksum mismatch")
 		}
@@ -907,7 +907,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_blind_receive()
 		})
-		if checksum != 21831 {
+		if checksum != 56024 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_blind_receive: UniFFI API checksum mismatch")
 		}
@@ -916,7 +916,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_burn()
 		})
-		if checksum != 39671 {
+		if checksum != 55198 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_burn: UniFFI API checksum mismatch")
 		}
@@ -925,7 +925,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_burn_begin()
 		})
-		if checksum != 27531 {
+		if checksum != 7204 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_burn_begin: UniFFI API checksum mismatch")
 		}
@@ -934,7 +934,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_burn_end()
 		})
-		if checksum != 11483 {
+		if checksum != 29189 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_burn_end: UniFFI API checksum mismatch")
 		}
@@ -943,7 +943,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_create_utxos()
 		})
-		if checksum != 42439 {
+		if checksum != 17294 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_create_utxos: UniFFI API checksum mismatch")
 		}
@@ -952,7 +952,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_create_utxos_begin()
 		})
-		if checksum != 54099 {
+		if checksum != 45502 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_create_utxos_begin: UniFFI API checksum mismatch")
 		}
@@ -961,7 +961,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_create_utxos_end()
 		})
-		if checksum != 56607 {
+		if checksum != 1583 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_create_utxos_end: UniFFI API checksum mismatch")
 		}
@@ -970,7 +970,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_delete_transfers()
 		})
-		if checksum != 58239 {
+		if checksum != 22488 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_delete_transfers: UniFFI API checksum mismatch")
 		}
@@ -979,7 +979,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_drain_to()
 		})
-		if checksum != 25593 {
+		if checksum != 51860 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_drain_to: UniFFI API checksum mismatch")
 		}
@@ -988,7 +988,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_drain_to_begin()
 		})
-		if checksum != 28912 {
+		if checksum != 202 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_drain_to_begin: UniFFI API checksum mismatch")
 		}
@@ -997,7 +997,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_drain_to_end()
 		})
-		if checksum != 57158 {
+		if checksum != 56694 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_drain_to_end: UniFFI API checksum mismatch")
 		}
@@ -1006,7 +1006,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_export_contract()
 		})
-		if checksum != 44673 {
+		if checksum != 36812 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_export_contract: UniFFI API checksum mismatch")
 		}
@@ -1015,7 +1015,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_fail_transfers()
 		})
-		if checksum != 15648 {
+		if checksum != 46172 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_fail_transfers: UniFFI API checksum mismatch")
 		}
@@ -1024,7 +1024,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_finalize_psbt()
 		})
-		if checksum != 20458 {
+		if checksum != 37728 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_finalize_psbt: UniFFI API checksum mismatch")
 		}
@@ -1042,7 +1042,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_get_asset_balance()
 		})
-		if checksum != 55514 {
+		if checksum != 42112 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_get_asset_balance: UniFFI API checksum mismatch")
 		}
@@ -1051,7 +1051,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_get_asset_metadata()
 		})
-		if checksum != 20601 {
+		if checksum != 61178 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_get_asset_metadata: UniFFI API checksum mismatch")
 		}
@@ -1060,7 +1060,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_get_btc_balance()
 		})
-		if checksum != 23464 {
+		if checksum != 51342 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_get_btc_balance: UniFFI API checksum mismatch")
 		}
@@ -1078,7 +1078,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_get_fee_estimation()
 		})
-		if checksum != 11189 {
+		if checksum != 10342 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_get_fee_estimation: UniFFI API checksum mismatch")
 		}
@@ -1105,7 +1105,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_get_received_mint()
 		})
-		if checksum != 42694 {
+		if checksum != 45014 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_get_received_mint: UniFFI API checksum mismatch")
 		}
@@ -1132,7 +1132,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_go_online()
 		})
-		if checksum != 7516 {
+		if checksum != 3009 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_go_online: UniFFI API checksum mismatch")
 		}
@@ -1141,7 +1141,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_import_contract()
 		})
-		if checksum != 27708 {
+		if checksum != 1994 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_import_contract: UniFFI API checksum mismatch")
 		}
@@ -1150,7 +1150,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_inflate()
 		})
-		if checksum != 59243 {
+		if checksum != 62718 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_inflate: UniFFI API checksum mismatch")
 		}
@@ -1159,7 +1159,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_inflate_begin()
 		})
-		if checksum != 7764 {
+		if checksum != 51225 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_inflate_begin: UniFFI API checksum mismatch")
 		}
@@ -1168,7 +1168,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_inflate_end()
 		})
-		if checksum != 38888 {
+		if checksum != 15983 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_inflate_end: UniFFI API checksum mismatch")
 		}
@@ -1177,7 +1177,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_inspect_fascia()
 		})
-		if checksum != 13047 {
+		if checksum != 27565 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_inspect_fascia: UniFFI API checksum mismatch")
 		}
@@ -1186,7 +1186,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_inspect_psbt()
 		})
-		if checksum != 58723 {
+		if checksum != 62216 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_inspect_psbt: UniFFI API checksum mismatch")
 		}
@@ -1195,7 +1195,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_bfa()
 		})
-		if checksum != 19620 {
+		if checksum != 17523 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_bfa: UniFFI API checksum mismatch")
 		}
@@ -1204,7 +1204,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_cfa()
 		})
-		if checksum != 54564 {
+		if checksum != 60881 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_cfa: UniFFI API checksum mismatch")
 		}
@@ -1213,7 +1213,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_ifa()
 		})
-		if checksum != 55391 {
+		if checksum != 45285 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_ifa: UniFFI API checksum mismatch")
 		}
@@ -1222,7 +1222,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_nia()
 		})
-		if checksum != 38855 {
+		if checksum != 53069 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_nia: UniFFI API checksum mismatch")
 		}
@@ -1231,7 +1231,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_uda()
 		})
-		if checksum != 43034 {
+		if checksum != 19315 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_uda: UniFFI API checksum mismatch")
 		}
@@ -1240,7 +1240,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_link()
 		})
-		if checksum != 9578 {
+		if checksum != 8582 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_link: UniFFI API checksum mismatch")
 		}
@@ -1249,7 +1249,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_link_begin()
 		})
-		if checksum != 44726 {
+		if checksum != 36277 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_link_begin: UniFFI API checksum mismatch")
 		}
@@ -1258,7 +1258,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_link_end()
 		})
-		if checksum != 61127 {
+		if checksum != 8320 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_link_end: UniFFI API checksum mismatch")
 		}
@@ -1267,7 +1267,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_list_assets()
 		})
-		if checksum != 23322 {
+		if checksum != 32149 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_list_assets: UniFFI API checksum mismatch")
 		}
@@ -1285,7 +1285,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_list_transactions()
 		})
-		if checksum != 54078 {
+		if checksum != 59179 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_list_transactions: UniFFI API checksum mismatch")
 		}
@@ -1294,7 +1294,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_list_transfers()
 		})
-		if checksum != 21434 {
+		if checksum != 37222 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_list_transfers: UniFFI API checksum mismatch")
 		}
@@ -1303,7 +1303,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_list_unspents()
 		})
-		if checksum != 43676 {
+		if checksum != 36280 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_list_unspents: UniFFI API checksum mismatch")
 		}
@@ -1312,7 +1312,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_mint_begin()
 		})
-		if checksum != 44349 {
+		if checksum != 48748 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_mint_begin: UniFFI API checksum mismatch")
 		}
@@ -1321,7 +1321,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_mint_end()
 		})
-		if checksum != 52781 {
+		if checksum != 44749 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_mint_end: UniFFI API checksum mismatch")
 		}
@@ -1330,7 +1330,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_provide_out_of_band_ack()
 		})
-		if checksum != 3874 {
+		if checksum != 16706 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_provide_out_of_band_ack: UniFFI API checksum mismatch")
 		}
@@ -1339,7 +1339,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_provide_out_of_band_consignment()
 		})
-		if checksum != 5235 {
+		if checksum != 37357 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_provide_out_of_band_consignment: UniFFI API checksum mismatch")
 		}
@@ -1348,7 +1348,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_refresh()
 		})
-		if checksum != 33420 {
+		if checksum != 56596 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_refresh: UniFFI API checksum mismatch")
 		}
@@ -1357,7 +1357,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_send()
 		})
-		if checksum != 63707 {
+		if checksum != 30717 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_send: UniFFI API checksum mismatch")
 		}
@@ -1366,7 +1366,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_send_begin()
 		})
-		if checksum != 19001 {
+		if checksum != 27333 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_send_begin: UniFFI API checksum mismatch")
 		}
@@ -1375,7 +1375,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_send_btc()
 		})
-		if checksum != 62052 {
+		if checksum != 18032 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_send_btc: UniFFI API checksum mismatch")
 		}
@@ -1384,7 +1384,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_send_btc_begin()
 		})
-		if checksum != 53025 {
+		if checksum != 50368 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_send_btc_begin: UniFFI API checksum mismatch")
 		}
@@ -1393,7 +1393,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_send_btc_end()
 		})
-		if checksum != 49705 {
+		if checksum != 1211 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_send_btc_end: UniFFI API checksum mismatch")
 		}
@@ -1402,7 +1402,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_send_end()
 		})
-		if checksum != 13068 {
+		if checksum != 44330 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_send_end: UniFFI API checksum mismatch")
 		}
@@ -1411,7 +1411,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_sign_psbt()
 		})
-		if checksum != 30879 {
+		if checksum != 57413 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_sign_psbt: UniFFI API checksum mismatch")
 		}
@@ -1420,7 +1420,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_sync()
 		})
-		if checksum != 26651 {
+		if checksum != 18967 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_sync: UniFFI API checksum mismatch")
 		}
@@ -1429,7 +1429,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_witness_receive()
 		})
-		if checksum != 53954 {
+		if checksum != 36594 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_witness_receive: UniFFI API checksum mismatch")
 		}
@@ -1438,7 +1438,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_address_new()
 		})
-		if checksum != 14676 {
+		if checksum != 54525 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_address_new: UniFFI API checksum mismatch")
 		}
@@ -1447,7 +1447,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_cosigner_from_data()
 		})
-		if checksum != 29537 {
+		if checksum != 56440 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_cosigner_from_data: UniFFI API checksum mismatch")
 		}
@@ -1456,7 +1456,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_cosigner_new()
 		})
-		if checksum != 55714 {
+		if checksum != 60751 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_cosigner_new: UniFFI API checksum mismatch")
 		}
@@ -1465,7 +1465,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_invoice_new()
 		})
-		if checksum != 33585 {
+		if checksum != 21780 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_invoice_new: UniFFI API checksum mismatch")
 		}
@@ -1474,7 +1474,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_multisigwallet_new()
 		})
-		if checksum != 12203 {
+		if checksum != 35864 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_multisigwallet_new: UniFFI API checksum mismatch")
 		}
@@ -1483,7 +1483,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_recipientinfo_new()
 		})
-		if checksum != 56664 {
+		if checksum != 32359 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_recipientinfo_new: UniFFI API checksum mismatch")
 		}
@@ -1492,7 +1492,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_transportendpoint_new()
 		})
-		if checksum != 38802 {
+		if checksum != 16008 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_transportendpoint_new: UniFFI API checksum mismatch")
 		}
@@ -1501,7 +1501,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_wallet_load()
 		})
-		if checksum != 58302 {
+		if checksum != 24494 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_wallet_load: UniFFI API checksum mismatch")
 		}
@@ -1510,7 +1510,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_constructor_wallet_new()
 		})
-		if checksum != 27138 {
+		if checksum != 50493 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_constructor_wallet_new: UniFFI API checksum mismatch")
 		}
@@ -2119,7 +2119,7 @@ func (_ FfiDestroyerInvoice) Destroy(value *Invoice) {
 type MultisigWalletInterface interface {
 	Backup(backupPath string, password string) error
 	BackupInfo() (bool, error)
-	BlindReceive(online Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error)
+	BlindReceive(online Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error)
 	BurnInit(online Online, assetId string, amount uint64, burnReason *string, feeRate uint64, minConfirmations uint8) (InitOperationResult, error)
 	CreateUtxosInit(online Online, upTo bool, num *uint8, size *uint32, feeRate uint64, skipSync bool) (InitOperationResult, error)
 	DeleteTransfers(batchTransferIdx *int32, noAssetOnly bool) (bool, error)
@@ -2157,7 +2157,7 @@ type MultisigWalletInterface interface {
 	SendInit(online Online, recipientMap map[string][]Recipient, donation bool, feeRate uint64, minConfirmations uint8, expirationTimestamp uint64, senderTransportEndpoint string) (InitOperationResult, error)
 	Sync(online Online, options SyncOptions) error
 	SyncWithHub(online Online) (*OperationInfo, error)
-	WitnessReceive(online Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error)
+	WitnessReceive(online Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error)
 }
 type MultisigWallet struct {
 	ffiObject FfiObject
@@ -2201,13 +2201,13 @@ func (_self *MultisigWallet) BackupInfo() (bool, error) {
 	}
 }
 
-func (_self *MultisigWallet) BlindReceive(online Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error) {
+func (_self *MultisigWallet) BlindReceive(online Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error) {
 	_pointer := _self.ffiObject.incrementPointer("*MultisigWallet")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_rgblibuniffi_fn_method_multisigwallet_blind_receive(
-				_pointer, FfiConverterOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), _uniffiStatus),
+				_pointer, FfiConverterOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterReceiveAmountPolicyINSTANCE.Lower(receiveAmountPolicy), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -2803,13 +2803,13 @@ func (_self *MultisigWallet) SyncWithHub(online Online) (*OperationInfo, error) 
 	}
 }
 
-func (_self *MultisigWallet) WitnessReceive(online Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error) {
+func (_self *MultisigWallet) WitnessReceive(online Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption) (ReceiveData, error) {
 	_pointer := _self.ffiObject.incrementPointer("*MultisigWallet")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_rgblibuniffi_fn_method_multisigwallet_witness_receive(
-				_pointer, FfiConverterOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), _uniffiStatus),
+				_pointer, FfiConverterOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterReceiveAmountPolicyINSTANCE.Lower(receiveAmountPolicy), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -3061,7 +3061,7 @@ type WalletInterface interface {
 	AbortPendingVanillaTx(txid string) error
 	Backup(backupPath string, password string) error
 	BackupInfo() (bool, error)
-	BlindReceive(online *Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32) (ReceiveData, error)
+	BlindReceive(online *Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32) (ReceiveData, error)
 	Burn(online Online, assetId string, amount uint64, burnReason *string, feeRate uint64, minConfirmations uint8) (OperationResult, error)
 	BurnBegin(online Online, assetId string, amount uint64, burnReason *string, feeRate uint64, minConfirmations uint8, dryRun bool) (BurnBeginResult, error)
 	BurnEnd(online Online, signedPsbt string) (OperationResult, error)
@@ -3119,7 +3119,7 @@ type WalletInterface interface {
 	SendEnd(online Online, signedPsbt string) (OperationResult, error)
 	SignPsbt(unsignedPsbt string) (string, error)
 	Sync(online Online, options SyncOptions) error
-	WitnessReceive(online *Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32, address *string) (ReceiveData, error)
+	WitnessReceive(online *Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32, address *string) (ReceiveData, error)
 }
 type Wallet struct {
 	ffiObject FfiObject
@@ -3186,13 +3186,13 @@ func (_self *Wallet) BackupInfo() (bool, error) {
 	}
 }
 
-func (_self *Wallet) BlindReceive(online *Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32) (ReceiveData, error) {
+func (_self *Wallet) BlindReceive(online *Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32) (ReceiveData, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_rgblibuniffi_fn_method_wallet_blind_receive(
-				_pointer, FfiConverterOptionalOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), FfiConverterOptionalUint32INSTANCE.Lower(quota), _uniffiStatus),
+				_pointer, FfiConverterOptionalOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterReceiveAmountPolicyINSTANCE.Lower(receiveAmountPolicy), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), FfiConverterOptionalUint32INSTANCE.Lower(quota), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -4120,13 +4120,13 @@ func (_self *Wallet) Sync(online Online, options SyncOptions) error {
 	return _uniffiErr.AsError()
 }
 
-func (_self *Wallet) WitnessReceive(online *Online, assetId *string, assignment Assignment, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32, address *string) (ReceiveData, error) {
+func (_self *Wallet) WitnessReceive(online *Online, assetId *string, assignment Assignment, receiveAmountPolicy ReceiveAmountPolicy, expirationTimestamp uint64, transportEndpoints []string, minConfirmations uint8, encryption *Encryption, quota *uint32, address *string) (ReceiveData, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_rgblibuniffi_fn_method_wallet_witness_receive(
-				_pointer, FfiConverterOptionalOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), FfiConverterOptionalUint32INSTANCE.Lower(quota), FfiConverterOptionalStringINSTANCE.Lower(address), _uniffiStatus),
+				_pointer, FfiConverterOptionalOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(assetId), FfiConverterAssignmentINSTANCE.Lower(assignment), FfiConverterReceiveAmountPolicyINSTANCE.Lower(receiveAmountPolicy), FfiConverterUint64INSTANCE.Lower(expirationTimestamp), FfiConverterSequenceStringINSTANCE.Lower(transportEndpoints), FfiConverterUint8INSTANCE.Lower(minConfirmations), FfiConverterOptionalEncryptionINSTANCE.Lower(encryption), FfiConverterOptionalUint32INSTANCE.Lower(quota), FfiConverterOptionalStringINSTANCE.Lower(address), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -5008,6 +5008,7 @@ type ConsignmentValidation struct {
 	SafeHeight    *uint32
 	Witnesses     []ValidatedWitness
 	Warnings      []ValidationWarning
+	Inspection    *ConsignmentInspection
 }
 
 func (r *ConsignmentValidation) Destroy() {
@@ -5018,6 +5019,7 @@ func (r *ConsignmentValidation) Destroy() {
 	FfiDestroyerOptionalUint32{}.Destroy(r.SafeHeight)
 	FfiDestroyerSequenceValidatedWitness{}.Destroy(r.Witnesses)
 	FfiDestroyerSequenceValidationWarning{}.Destroy(r.Warnings)
+	FfiDestroyerOptionalConsignmentInspection{}.Destroy(r.Inspection)
 }
 
 type FfiConverterConsignmentValidation struct{}
@@ -5037,6 +5039,7 @@ func (c FfiConverterConsignmentValidation) Read(reader io.Reader) ConsignmentVal
 		FfiConverterOptionalUint32INSTANCE.Read(reader),
 		FfiConverterSequenceValidatedWitnessINSTANCE.Read(reader),
 		FfiConverterSequenceValidationWarningINSTANCE.Read(reader),
+		FfiConverterOptionalConsignmentInspectionINSTANCE.Read(reader),
 	}
 }
 
@@ -5056,6 +5059,7 @@ func (c FfiConverterConsignmentValidation) Write(writer io.Writer, value Consign
 	FfiConverterOptionalUint32INSTANCE.Write(writer, value.SafeHeight)
 	FfiConverterSequenceValidatedWitnessINSTANCE.Write(writer, value.Witnesses)
 	FfiConverterSequenceValidationWarningINSTANCE.Write(writer, value.Warnings)
+	FfiConverterOptionalConsignmentInspectionINSTANCE.Write(writer, value.Inspection)
 }
 
 type FfiDestroyerConsignmentValidation struct{}
@@ -7177,6 +7181,7 @@ type RgbOperationInfo struct {
 	CommittedTransitionCount uint32
 	CommittedInputCount      uint32
 	Transitions              []RgbTransitionInfo
+	CheckedSchema            *AssetSchema
 }
 
 func (r *RgbOperationInfo) Destroy() {
@@ -7184,6 +7189,7 @@ func (r *RgbOperationInfo) Destroy() {
 	FfiDestroyerUint32{}.Destroy(r.CommittedTransitionCount)
 	FfiDestroyerUint32{}.Destroy(r.CommittedInputCount)
 	FfiDestroyerSequenceRgbTransitionInfo{}.Destroy(r.Transitions)
+	FfiDestroyerOptionalAssetSchema{}.Destroy(r.CheckedSchema)
 }
 
 type FfiConverterRgbOperationInfo struct{}
@@ -7200,6 +7206,7 @@ func (c FfiConverterRgbOperationInfo) Read(reader io.Reader) RgbOperationInfo {
 		FfiConverterUint32INSTANCE.Read(reader),
 		FfiConverterUint32INSTANCE.Read(reader),
 		FfiConverterSequenceRgbTransitionInfoINSTANCE.Read(reader),
+		FfiConverterOptionalAssetSchemaINSTANCE.Read(reader),
 	}
 }
 
@@ -7216,6 +7223,7 @@ func (c FfiConverterRgbOperationInfo) Write(writer io.Writer, value RgbOperation
 	FfiConverterUint32INSTANCE.Write(writer, value.CommittedTransitionCount)
 	FfiConverterUint32INSTANCE.Write(writer, value.CommittedInputCount)
 	FfiConverterSequenceRgbTransitionInfoINSTANCE.Write(writer, value.Transitions)
+	FfiConverterOptionalAssetSchemaINSTANCE.Write(writer, value.CheckedSchema)
 }
 
 type FfiDestroyerRgbOperationInfo struct{}
@@ -7803,6 +7811,7 @@ type Transfer struct {
 	UpdatedAt               int64
 	Status                  TransferStatus
 	RequestedAssignment     *Assignment
+	ReceiveAmountPolicy     *ReceiveAmountPolicy
 	Assignments             []Assignment
 	Kind                    TransferKind
 	Txid                    *string
@@ -7824,6 +7833,7 @@ func (r *Transfer) Destroy() {
 	FfiDestroyerInt64{}.Destroy(r.UpdatedAt)
 	FfiDestroyerTransferStatus{}.Destroy(r.Status)
 	FfiDestroyerOptionalAssignment{}.Destroy(r.RequestedAssignment)
+	FfiDestroyerOptionalReceiveAmountPolicy{}.Destroy(r.ReceiveAmountPolicy)
 	FfiDestroyerSequenceAssignment{}.Destroy(r.Assignments)
 	FfiDestroyerTransferKind{}.Destroy(r.Kind)
 	FfiDestroyerOptionalString{}.Destroy(r.Txid)
@@ -7854,6 +7864,7 @@ func (c FfiConverterTransfer) Read(reader io.Reader) Transfer {
 		FfiConverterInt64INSTANCE.Read(reader),
 		FfiConverterTransferStatusINSTANCE.Read(reader),
 		FfiConverterOptionalAssignmentINSTANCE.Read(reader),
+		FfiConverterOptionalReceiveAmountPolicyINSTANCE.Read(reader),
 		FfiConverterSequenceAssignmentINSTANCE.Read(reader),
 		FfiConverterTransferKindINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
@@ -7884,6 +7895,7 @@ func (c FfiConverterTransfer) Write(writer io.Writer, value Transfer) {
 	FfiConverterInt64INSTANCE.Write(writer, value.UpdatedAt)
 	FfiConverterTransferStatusINSTANCE.Write(writer, value.Status)
 	FfiConverterOptionalAssignmentINSTANCE.Write(writer, value.RequestedAssignment)
+	FfiConverterOptionalReceiveAmountPolicyINSTANCE.Write(writer, value.ReceiveAmountPolicy)
 	FfiConverterSequenceAssignmentINSTANCE.Write(writer, value.Assignments)
 	FfiConverterTransferKindINSTANCE.Write(writer, value.Kind)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.Txid)
@@ -8105,13 +8117,17 @@ func (_ FfiDestroyerValidatedWitness) Destroy(value ValidatedWitness) {
 }
 
 type ValidationOptions struct {
-	BitcoinNetwork BitcoinNetwork
-	OffchainTxid   *string
+	BitcoinNetwork  BitcoinNetwork
+	OffchainTxid    *string
+	ExpectedAssetId *string
+	Inspect         *BundleFilter
 }
 
 func (r *ValidationOptions) Destroy() {
 	FfiDestroyerBitcoinNetwork{}.Destroy(r.BitcoinNetwork)
 	FfiDestroyerOptionalString{}.Destroy(r.OffchainTxid)
+	FfiDestroyerOptionalString{}.Destroy(r.ExpectedAssetId)
+	FfiDestroyerOptionalBundleFilter{}.Destroy(r.Inspect)
 }
 
 type FfiConverterValidationOptions struct{}
@@ -8126,6 +8142,8 @@ func (c FfiConverterValidationOptions) Read(reader io.Reader) ValidationOptions 
 	return ValidationOptions{
 		FfiConverterBitcoinNetworkINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
+		FfiConverterOptionalBundleFilterINSTANCE.Read(reader),
 	}
 }
 
@@ -8140,6 +8158,8 @@ func (c FfiConverterValidationOptions) LowerExternal(value ValidationOptions) Ex
 func (c FfiConverterValidationOptions) Write(writer io.Writer, value ValidationOptions) {
 	FfiConverterBitcoinNetworkINSTANCE.Write(writer, value.BitcoinNetwork)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.OffchainTxid)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.ExpectedAssetId)
+	FfiConverterOptionalBundleFilterINSTANCE.Write(writer, value.Inspect)
 }
 
 type FfiDestroyerValidationOptions struct{}
@@ -9468,6 +9488,43 @@ func (_ FfiDestroyerOperation) Destroy(value Operation) {
 	value.Destroy()
 }
 
+type ReceiveAmountPolicy uint
+
+const (
+	ReceiveAmountPolicyWhatever ReceiveAmountPolicy = 1
+	ReceiveAmountPolicyExact    ReceiveAmountPolicy = 2
+	ReceiveAmountPolicyAtLeast  ReceiveAmountPolicy = 3
+)
+
+type FfiConverterReceiveAmountPolicy struct{}
+
+var FfiConverterReceiveAmountPolicyINSTANCE = FfiConverterReceiveAmountPolicy{}
+
+func (c FfiConverterReceiveAmountPolicy) Lift(rb RustBufferI) ReceiveAmountPolicy {
+	return LiftFromRustBuffer[ReceiveAmountPolicy](c, rb)
+}
+
+func (c FfiConverterReceiveAmountPolicy) Lower(value ReceiveAmountPolicy) C.RustBuffer {
+	return LowerIntoRustBuffer[ReceiveAmountPolicy](c, value)
+}
+
+func (c FfiConverterReceiveAmountPolicy) LowerExternal(value ReceiveAmountPolicy) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[ReceiveAmountPolicy](c, value))
+}
+func (FfiConverterReceiveAmountPolicy) Read(reader io.Reader) ReceiveAmountPolicy {
+	id := readInt32(reader)
+	return ReceiveAmountPolicy(id)
+}
+
+func (FfiConverterReceiveAmountPolicy) Write(writer io.Writer, value ReceiveAmountPolicy) {
+	writeInt32(writer, int32(value))
+}
+
+type FfiDestroyerReceiveAmountPolicy struct{}
+
+func (_ FfiDestroyerReceiveAmountPolicy) Destroy(value ReceiveAmountPolicy) {
+}
+
 type RecipientType uint
 
 const (
@@ -9687,6 +9744,7 @@ func (err RgbLibError) Unwrap() error {
 // Err* are used for checking error type with `errors.Is`
 var ErrRgbLibErrorAllocationsAlreadyAvailable = fmt.Errorf("RgbLibErrorAllocationsAlreadyAvailable")
 var ErrRgbLibErrorAssetAlreadyKnown = fmt.Errorf("RgbLibErrorAssetAlreadyKnown")
+var ErrRgbLibErrorAssetIdMismatch = fmt.Errorf("RgbLibErrorAssetIdMismatch")
 var ErrRgbLibErrorAssetNotFound = fmt.Errorf("RgbLibErrorAssetNotFound")
 var ErrRgbLibErrorBatchTransferNotFound = fmt.Errorf("RgbLibErrorBatchTransferNotFound")
 var ErrRgbLibErrorBitcoinNetworkMismatch = fmt.Errorf("RgbLibErrorBitcoinNetworkMismatch")
@@ -9806,6 +9864,7 @@ var ErrRgbLibErrorNoKeysSupplied = fmt.Errorf("RgbLibErrorNoKeysSupplied")
 var ErrRgbLibErrorNoMaxAllocationsPerUtxo = fmt.Errorf("RgbLibErrorNoMaxAllocationsPerUtxo")
 var ErrRgbLibErrorNoMedia = fmt.Errorf("RgbLibErrorNoMedia")
 var ErrRgbLibErrorNoMintRights = fmt.Errorf("RgbLibErrorNoMintRights")
+var ErrRgbLibErrorNoReceiveAmount = fmt.Errorf("RgbLibErrorNoReceiveAmount")
 var ErrRgbLibErrorNoRejectListResolver = fmt.Errorf("RgbLibErrorNoRejectListResolver")
 var ErrRgbLibErrorNoSupportedSchemas = fmt.Errorf("RgbLibErrorNoSupportedSchemas")
 var ErrRgbLibErrorNoValidTransportEndpoint = fmt.Errorf("RgbLibErrorNoValidTransportEndpoint")
@@ -9826,6 +9885,7 @@ var ErrRgbLibErrorRecipientIdDuplicated = fmt.Errorf("RgbLibErrorRecipientIdDupl
 var ErrRgbLibErrorRejectListService = fmt.Errorf("RgbLibErrorRejectListService")
 var ErrRgbLibErrorRestClientBuild = fmt.Errorf("RgbLibErrorRestClientBuild")
 var ErrRgbLibErrorRgbInspection = fmt.Errorf("RgbLibErrorRgbInspection")
+var ErrRgbLibErrorSendCancelled = fmt.Errorf("RgbLibErrorSendCancelled")
 var ErrRgbLibErrorSignedTxCleared = fmt.Errorf("RgbLibErrorSignedTxCleared")
 var ErrRgbLibErrorTooHighInflationAmounts = fmt.Errorf("RgbLibErrorTooHighInflationAmounts")
 var ErrRgbLibErrorTooHighIssuanceAmounts = fmt.Errorf("RgbLibErrorTooHighIssuanceAmounts")
@@ -9846,7 +9906,9 @@ var ErrRgbLibErrorUnsupportedMint = fmt.Errorf("RgbLibErrorUnsupportedMint")
 var ErrRgbLibErrorUnsupportedSchema = fmt.Errorf("RgbLibErrorUnsupportedSchema")
 var ErrRgbLibErrorUnsupportedTransportType = fmt.Errorf("RgbLibErrorUnsupportedTransportType")
 var ErrRgbLibErrorUnsupportedWalletManifestVersion = fmt.Errorf("RgbLibErrorUnsupportedWalletManifestVersion")
+var ErrRgbLibErrorWalletAlreadyOpen = fmt.Errorf("RgbLibErrorWalletAlreadyOpen")
 var ErrRgbLibErrorWalletDirAlreadyExists = fmt.Errorf("RgbLibErrorWalletDirAlreadyExists")
+var ErrRgbLibErrorWalletRestoreIncomplete = fmt.Errorf("RgbLibErrorWalletRestoreIncomplete")
 var ErrRgbLibErrorWalletSettingMismatch = fmt.Errorf("RgbLibErrorWalletSettingMismatch")
 var ErrRgbLibErrorWatchOnly = fmt.Errorf("RgbLibErrorWatchOnly")
 var ErrRgbLibErrorWrongOperation = fmt.Errorf("RgbLibErrorWrongOperation")
@@ -9897,6 +9959,41 @@ func (err RgbLibErrorAssetAlreadyKnown) Error() string {
 
 func (self RgbLibErrorAssetAlreadyKnown) Is(target error) bool {
 	return target == ErrRgbLibErrorAssetAlreadyKnown
+}
+
+type RgbLibErrorAssetIdMismatch struct {
+	Expected string
+	Actual   string
+}
+
+func NewRgbLibErrorAssetIdMismatch(
+	expected string,
+	actual string,
+) *RgbLibError {
+	return &RgbLibError{err: &RgbLibErrorAssetIdMismatch{
+		Expected: expected,
+		Actual:   actual}}
+}
+
+func (e RgbLibErrorAssetIdMismatch) destroy() {
+	FfiDestroyerString{}.Destroy(e.Expected)
+	FfiDestroyerString{}.Destroy(e.Actual)
+}
+
+func (err RgbLibErrorAssetIdMismatch) Error() string {
+	return fmt.Sprint("AssetIdMismatch",
+		": ",
+
+		"Expected=",
+		err.Expected,
+		", ",
+		"Actual=",
+		err.Actual,
+	)
+}
+
+func (self RgbLibErrorAssetIdMismatch) Is(target error) bool {
+	return target == ErrRgbLibErrorAssetIdMismatch
 }
 
 type RgbLibErrorAssetNotFound struct {
@@ -12820,6 +12917,24 @@ func (self RgbLibErrorNoMintRights) Is(target error) bool {
 	return target == ErrRgbLibErrorNoMintRights
 }
 
+type RgbLibErrorNoReceiveAmount struct {
+}
+
+func NewRgbLibErrorNoReceiveAmount() *RgbLibError {
+	return &RgbLibError{err: &RgbLibErrorNoReceiveAmount{}}
+}
+
+func (e RgbLibErrorNoReceiveAmount) destroy() {
+}
+
+func (err RgbLibErrorNoReceiveAmount) Error() string {
+	return fmt.Sprint("NoReceiveAmount")
+}
+
+func (self RgbLibErrorNoReceiveAmount) Is(target error) bool {
+	return target == ErrRgbLibErrorNoReceiveAmount
+}
+
 type RgbLibErrorNoRejectListResolver struct {
 }
 
@@ -13248,6 +13363,24 @@ func (err RgbLibErrorRgbInspection) Error() string {
 
 func (self RgbLibErrorRgbInspection) Is(target error) bool {
 	return target == ErrRgbLibErrorRgbInspection
+}
+
+type RgbLibErrorSendCancelled struct {
+}
+
+func NewRgbLibErrorSendCancelled() *RgbLibError {
+	return &RgbLibError{err: &RgbLibErrorSendCancelled{}}
+}
+
+func (e RgbLibErrorSendCancelled) destroy() {
+}
+
+func (err RgbLibErrorSendCancelled) Error() string {
+	return fmt.Sprint("SendCancelled")
+}
+
+func (self RgbLibErrorSendCancelled) Is(target error) bool {
+	return target == ErrRgbLibErrorSendCancelled
 }
 
 type RgbLibErrorSignedTxCleared struct {
@@ -13730,6 +13863,34 @@ func (self RgbLibErrorUnsupportedWalletManifestVersion) Is(target error) bool {
 	return target == ErrRgbLibErrorUnsupportedWalletManifestVersion
 }
 
+type RgbLibErrorWalletAlreadyOpen struct {
+	Path string
+}
+
+func NewRgbLibErrorWalletAlreadyOpen(
+	path string,
+) *RgbLibError {
+	return &RgbLibError{err: &RgbLibErrorWalletAlreadyOpen{
+		Path: path}}
+}
+
+func (e RgbLibErrorWalletAlreadyOpen) destroy() {
+	FfiDestroyerString{}.Destroy(e.Path)
+}
+
+func (err RgbLibErrorWalletAlreadyOpen) Error() string {
+	return fmt.Sprint("WalletAlreadyOpen",
+		": ",
+
+		"Path=",
+		err.Path,
+	)
+}
+
+func (self RgbLibErrorWalletAlreadyOpen) Is(target error) bool {
+	return target == ErrRgbLibErrorWalletAlreadyOpen
+}
+
 type RgbLibErrorWalletDirAlreadyExists struct {
 	Path string
 }
@@ -13756,6 +13917,34 @@ func (err RgbLibErrorWalletDirAlreadyExists) Error() string {
 
 func (self RgbLibErrorWalletDirAlreadyExists) Is(target error) bool {
 	return target == ErrRgbLibErrorWalletDirAlreadyExists
+}
+
+type RgbLibErrorWalletRestoreIncomplete struct {
+	Path string
+}
+
+func NewRgbLibErrorWalletRestoreIncomplete(
+	path string,
+) *RgbLibError {
+	return &RgbLibError{err: &RgbLibErrorWalletRestoreIncomplete{
+		Path: path}}
+}
+
+func (e RgbLibErrorWalletRestoreIncomplete) destroy() {
+	FfiDestroyerString{}.Destroy(e.Path)
+}
+
+func (err RgbLibErrorWalletRestoreIncomplete) Error() string {
+	return fmt.Sprint("WalletRestoreIncomplete",
+		": ",
+
+		"Path=",
+		err.Path,
+	)
+}
+
+func (self RgbLibErrorWalletRestoreIncomplete) Is(target error) bool {
+	return target == ErrRgbLibErrorWalletRestoreIncomplete
 }
 
 type RgbLibErrorWalletSettingMismatch struct {
@@ -13891,531 +14080,548 @@ func (c FfiConverterRgbLibError) Read(reader io.Reader) *RgbLibError {
 			AssetId: FfiConverterStringINSTANCE.Read(reader),
 		}}
 	case 3:
+		return &RgbLibError{&RgbLibErrorAssetIdMismatch{
+			Expected: FfiConverterStringINSTANCE.Read(reader),
+			Actual:   FfiConverterStringINSTANCE.Read(reader),
+		}}
+	case 4:
 		return &RgbLibError{&RgbLibErrorAssetNotFound{
 			AssetId: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 4:
+	case 5:
 		return &RgbLibError{&RgbLibErrorBatchTransferNotFound{
 			Idx: FfiConverterInt32INSTANCE.Read(reader),
 		}}
-	case 5:
-		return &RgbLibError{&RgbLibErrorBitcoinNetworkMismatch{}}
 	case 6:
-		return &RgbLibError{&RgbLibErrorCannotAbortPendingVanillaTx{}}
+		return &RgbLibError{&RgbLibErrorBitcoinNetworkMismatch{}}
 	case 7:
-		return &RgbLibError{&RgbLibErrorCannotChangeOnline{}}
+		return &RgbLibError{&RgbLibErrorCannotAbortPendingVanillaTx{}}
 	case 8:
-		return &RgbLibError{&RgbLibErrorCannotCombinePsbts{}}
+		return &RgbLibError{&RgbLibErrorCannotChangeOnline{}}
 	case 9:
-		return &RgbLibError{&RgbLibErrorCannotDeleteBatchTransfer{}}
+		return &RgbLibError{&RgbLibErrorCannotCombinePsbts{}}
 	case 10:
+		return &RgbLibError{&RgbLibErrorCannotDeleteBatchTransfer{}}
+	case 11:
 		return &RgbLibError{&RgbLibErrorCannotEndTransfer{
 			Txid: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 11:
-		return &RgbLibError{&RgbLibErrorCannotEstimateFees{}}
 	case 12:
-		return &RgbLibError{&RgbLibErrorCannotFailBatchTransfer{}}
+		return &RgbLibError{&RgbLibErrorCannotEstimateFees{}}
 	case 13:
-		return &RgbLibError{&RgbLibErrorCannotFinalizePsbt{}}
+		return &RgbLibError{&RgbLibErrorCannotFailBatchTransfer{}}
 	case 14:
-		return &RgbLibError{&RgbLibErrorCannotLinkToItself{}}
+		return &RgbLibError{&RgbLibErrorCannotFinalizePsbt{}}
 	case 15:
+		return &RgbLibError{&RgbLibErrorCannotLinkToItself{}}
+	case 16:
 		return &RgbLibError{&RgbLibErrorCannotProvideOutOfBandAck{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 16:
+	case 17:
 		return &RgbLibError{&RgbLibErrorCannotProvideOutOfBandConsignment{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 17:
+	case 18:
 		return &RgbLibError{&RgbLibErrorCannotReuseAddress{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 18:
+	case 19:
 		return &RgbLibError{&RgbLibErrorCannotUseSchemaOnMainnet{
 			AssetSchema: FfiConverterAssetSchemaINSTANCE.Read(reader),
 		}}
-	case 19:
+	case 20:
 		return &RgbLibError{&RgbLibErrorConsignmentRejected{
 			Opouts: FfiConverterSequenceStringINSTANCE.Read(reader),
 		}}
-	case 20:
+	case 21:
 		return &RgbLibError{&RgbLibErrorConsignmentValidationFailed{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 21:
+	case 22:
 		return &RgbLibError{&RgbLibErrorDatabase{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 22:
+	case 23:
 		return &RgbLibError{&RgbLibErrorDuplicateProxyAuthKey{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 23:
+	case 24:
 		return &RgbLibError{&RgbLibErrorEmptyFile{
 			FilePath: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 24:
+	case 25:
 		return &RgbLibError{&RgbLibErrorEvmChainIdMismatch{
 			Expected: FfiConverterUint64INSTANCE.Read(reader),
 			Actual:   FfiConverterUint64INSTANCE.Read(reader),
 		}}
-	case 25:
-		return &RgbLibError{&RgbLibErrorExpirationInvalid{}}
 	case 26:
+		return &RgbLibError{&RgbLibErrorExpirationInvalid{}}
+	case 27:
 		return &RgbLibError{&RgbLibErrorFailedBdkSync{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 27:
+	case 28:
 		return &RgbLibError{&RgbLibErrorFailedBroadcast{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 28:
+	case 29:
 		return &RgbLibError{&RgbLibErrorFailedIssuance{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 29:
+	case 30:
 		return &RgbLibError{&RgbLibErrorFileAlreadyExists{
 			Path: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 30:
+	case 31:
 		return &RgbLibError{&RgbLibErrorFileTooLarge{
 			FilePath: FfiConverterStringINSTANCE.Read(reader),
 			MaxSize:  FfiConverterUint64INSTANCE.Read(reader),
 		}}
-	case 31:
-		return &RgbLibError{&RgbLibErrorFingerprintMismatch{}}
 	case 32:
-		return &RgbLibError{&RgbLibErrorHashMismatch{}}
+		return &RgbLibError{&RgbLibErrorFingerprintMismatch{}}
 	case 33:
+		return &RgbLibError{&RgbLibErrorHashMismatch{}}
+	case 34:
 		return &RgbLibError{&RgbLibErrorIo{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 34:
+	case 35:
 		return &RgbLibError{&RgbLibErrorInconsistency{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 35:
+	case 36:
 		return &RgbLibError{&RgbLibErrorIndexer{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 36:
-		return &RgbLibError{&RgbLibErrorInexistentDataDir{}}
 	case 37:
+		return &RgbLibError{&RgbLibErrorInexistentDataDir{}}
+	case 38:
 		return &RgbLibError{&RgbLibErrorInexistentWalletManifest{
 			Path: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 38:
-		return &RgbLibError{&RgbLibErrorInsufficientAllocationSlots{}}
 	case 39:
+		return &RgbLibError{&RgbLibErrorInsufficientAllocationSlots{}}
+	case 40:
 		return &RgbLibError{&RgbLibErrorInsufficientAssignments{
 			AssetId:   FfiConverterStringINSTANCE.Read(reader),
 			Available: FfiConverterAssignmentsCollectionINSTANCE.Read(reader),
 		}}
-	case 40:
+	case 41:
 		return &RgbLibError{&RgbLibErrorInsufficientBitcoins{
 			Needed:    FfiConverterUint64INSTANCE.Read(reader),
 			Available: FfiConverterUint64INSTANCE.Read(reader),
 		}}
-	case 41:
+	case 42:
 		return &RgbLibError{&RgbLibErrorInternal{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 42:
+	case 43:
 		return &RgbLibError{&RgbLibErrorInvalidAddress{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 43:
-		return &RgbLibError{&RgbLibErrorInvalidAmountZero{}}
 	case 44:
-		return &RgbLibError{&RgbLibErrorInvalidAssignment{}}
+		return &RgbLibError{&RgbLibErrorInvalidAmountZero{}}
 	case 45:
+		return &RgbLibError{&RgbLibErrorInvalidAssignment{}}
+	case 46:
 		return &RgbLibError{&RgbLibErrorInvalidAttachments{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 46:
+	case 47:
 		return &RgbLibError{&RgbLibErrorInvalidBeforeBlock{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 47:
-		return &RgbLibError{&RgbLibErrorInvalidBitcoinKeys{}}
 	case 48:
+		return &RgbLibError{&RgbLibErrorInvalidBitcoinKeys{}}
+	case 49:
 		return &RgbLibError{&RgbLibErrorInvalidBitcoinNetwork{
 			Network: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 49:
+	case 50:
 		return &RgbLibError{&RgbLibErrorInvalidBurnReason{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 50:
+	case 51:
 		return &RgbLibError{&RgbLibErrorInvalidColoringInfo{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 51:
-		return &RgbLibError{&RgbLibErrorInvalidConsignment{}}
 	case 52:
-		return &RgbLibError{&RgbLibErrorInvalidContentSignature{}}
+		return &RgbLibError{&RgbLibErrorInvalidConsignment{}}
 	case 53:
+		return &RgbLibError{&RgbLibErrorInvalidContentSignature{}}
+	case 54:
 		return &RgbLibError{&RgbLibErrorInvalidContract{
 			FilePath: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 54:
+	case 55:
 		return &RgbLibError{&RgbLibErrorInvalidContractId{
 			ContractId: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 55:
+	case 56:
 		return &RgbLibError{&RgbLibErrorInvalidCosigner{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 56:
+	case 57:
 		return &RgbLibError{&RgbLibErrorInvalidDetails{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 57:
+	case 58:
 		return &RgbLibError{&RgbLibErrorInvalidElectrum{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 58:
+	case 59:
 		return &RgbLibError{&RgbLibErrorInvalidEncryptedBlob{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 59:
-		return &RgbLibError{&RgbLibErrorInvalidEndpointAuthSignature{}}
 	case 60:
-		return &RgbLibError{&RgbLibErrorInvalidEstimationBlocks{}}
+		return &RgbLibError{&RgbLibErrorInvalidEndpointAuthSignature{}}
 	case 61:
+		return &RgbLibError{&RgbLibErrorInvalidEstimationBlocks{}}
+	case 62:
 		return &RgbLibError{&RgbLibErrorInvalidEvmChain{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 62:
+	case 63:
 		return &RgbLibError{&RgbLibErrorInvalidEvmContractAddress{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 63:
+	case 64:
 		return &RgbLibError{&RgbLibErrorInvalidEvmRpcUrl{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 64:
-		return &RgbLibError{&RgbLibErrorInvalidExpiration{}}
 	case 65:
+		return &RgbLibError{&RgbLibErrorInvalidExpiration{}}
+	case 66:
 		return &RgbLibError{&RgbLibErrorInvalidFeeRate{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 66:
+	case 67:
 		return &RgbLibError{&RgbLibErrorInvalidFilePath{
 			FilePath: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 67:
-		return &RgbLibError{&RgbLibErrorInvalidFingerprint{}}
 	case 68:
+		return &RgbLibError{&RgbLibErrorInvalidFingerprint{}}
+	case 69:
 		return &RgbLibError{&RgbLibErrorInvalidIndexer{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 69:
+	case 70:
 		return &RgbLibError{&RgbLibErrorInvalidInvoice{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 70:
+	case 71:
 		return &RgbLibError{&RgbLibErrorInvalidLinkedContract{
 			ContractId: FfiConverterStringINSTANCE.Read(reader),
 			Details:    FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 71:
+	case 72:
 		return &RgbLibError{&RgbLibErrorInvalidMnemonic{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 72:
+	case 73:
 		return &RgbLibError{&RgbLibErrorInvalidMultisigThreshold{
 			Required: FfiConverterUint8INSTANCE.Read(reader),
 			Total:    FfiConverterUint8INSTANCE.Read(reader),
 		}}
-	case 73:
+	case 74:
 		return &RgbLibError{&RgbLibErrorInvalidName{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 74:
+	case 75:
 		return &RgbLibError{&RgbLibErrorInvalidPrecision{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 75:
+	case 76:
 		return &RgbLibError{&RgbLibErrorInvalidProxyAuthKey{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 76:
-		return &RgbLibError{&RgbLibErrorInvalidProxyAuthSignature{}}
 	case 77:
+		return &RgbLibError{&RgbLibErrorInvalidProxyAuthSignature{}}
+	case 78:
 		return &RgbLibError{&RgbLibErrorInvalidProxyProtocol{
 			Version: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 78:
+	case 79:
 		return &RgbLibError{&RgbLibErrorInvalidPsbt{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 79:
+	case 80:
 		return &RgbLibError{&RgbLibErrorInvalidPubkey{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 80:
+	case 81:
 		return &RgbLibError{&RgbLibErrorInvalidQuota{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 81:
+	case 82:
 		return &RgbLibError{&RgbLibErrorInvalidRecipientData{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 82:
-		return &RgbLibError{&RgbLibErrorInvalidRecipientId{}}
 	case 83:
-		return &RgbLibError{&RgbLibErrorInvalidRecipientMap{}}
+		return &RgbLibError{&RgbLibErrorInvalidRecipientId{}}
 	case 84:
-		return &RgbLibError{&RgbLibErrorInvalidRecipientNetwork{}}
+		return &RgbLibError{&RgbLibErrorInvalidRecipientMap{}}
 	case 85:
+		return &RgbLibError{&RgbLibErrorInvalidRecipientNetwork{}}
+	case 86:
 		return &RgbLibError{&RgbLibErrorInvalidRejectList{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 86:
+	case 87:
 		return &RgbLibError{&RgbLibErrorInvalidRejectListUrl{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 87:
+	case 88:
 		return &RgbLibError{&RgbLibErrorInvalidTicker{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 88:
+	case 89:
 		return &RgbLibError{&RgbLibErrorInvalidTransportEndpoint{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 89:
+	case 90:
 		return &RgbLibError{&RgbLibErrorInvalidTransportEndpoints{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 90:
-		return &RgbLibError{&RgbLibErrorInvalidTxid{}}
 	case 91:
-		return &RgbLibError{&RgbLibErrorInvalidVanillaKeychain{}}
+		return &RgbLibError{&RgbLibErrorInvalidTxid{}}
 	case 92:
+		return &RgbLibError{&RgbLibErrorInvalidVanillaKeychain{}}
+	case 93:
 		return &RgbLibError{&RgbLibErrorInvalidWitnessVersion{
 			WitnessVersion: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 93:
-		return &RgbLibError{&RgbLibErrorInvoiceExpired{}}
 	case 94:
-		return &RgbLibError{&RgbLibErrorInvoiceNotReserved{}}
+		return &RgbLibError{&RgbLibErrorInvoiceExpired{}}
 	case 95:
-		return &RgbLibError{&RgbLibErrorInvoiceQuotaExceeded{}}
+		return &RgbLibError{&RgbLibErrorInvoiceNotReserved{}}
 	case 96:
-		return &RgbLibError{&RgbLibErrorLastMintRight{}}
+		return &RgbLibError{&RgbLibErrorInvoiceQuotaExceeded{}}
 	case 97:
+		return &RgbLibError{&RgbLibErrorLastMintRight{}}
+	case 98:
 		return &RgbLibError{&RgbLibErrorMaxFeeExceeded{
 			Txid: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 98:
+	case 99:
 		return &RgbLibError{&RgbLibErrorMinFeeNotMet{
 			Txid: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 99:
+	case 100:
 		return &RgbLibError{&RgbLibErrorMintLockExpired{
 			Opid:        FfiConverterStringINSTANCE.Read(reader),
 			BeforeBlock: FfiConverterUint64INSTANCE.Read(reader),
 		}}
-	case 100:
+	case 101:
 		return &RgbLibError{&RgbLibErrorMintLockNotFound{
 			Opid: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 101:
+	case 102:
 		return &RgbLibError{&RgbLibErrorMultisigCannotMarkOperationProcessed{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 102:
+	case 103:
 		return &RgbLibError{&RgbLibErrorMultisigCannotRespondToOperation{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 103:
+	case 104:
 		return &RgbLibError{&RgbLibErrorMultisigHubService{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 104:
+	case 105:
 		return &RgbLibError{&RgbLibErrorMultisigLegacyOperation{
 			OperationIdx: FfiConverterInt32INSTANCE.Read(reader),
 		}}
-	case 105:
-		return &RgbLibError{&RgbLibErrorMultisigOperationInProgress{}}
 	case 106:
+		return &RgbLibError{&RgbLibErrorMultisigOperationInProgress{}}
+	case 107:
 		return &RgbLibError{&RgbLibErrorMultisigOperationNotFound{
 			OperationIdx: FfiConverterInt32INSTANCE.Read(reader),
 		}}
-	case 107:
-		return &RgbLibError{&RgbLibErrorMultisigTransferStatusMismatch{}}
 	case 108:
+		return &RgbLibError{&RgbLibErrorMultisigTransferStatusMismatch{}}
+	case 109:
 		return &RgbLibError{&RgbLibErrorMultisigUnexpectedData{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 109:
-		return &RgbLibError{&RgbLibErrorMultisigUserNotCosigner{}}
 	case 110:
+		return &RgbLibError{&RgbLibErrorMultisigUserNotCosigner{}}
+	case 111:
 		return &RgbLibError{&RgbLibErrorNetwork{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 111:
-		return &RgbLibError{&RgbLibErrorNoClaimResolver{}}
 	case 112:
-		return &RgbLibError{&RgbLibErrorNoBurnAmount{}}
+		return &RgbLibError{&RgbLibErrorNoClaimResolver{}}
 	case 113:
-		return &RgbLibError{&RgbLibErrorNoConsignment{}}
+		return &RgbLibError{&RgbLibErrorNoBurnAmount{}}
 	case 114:
-		return &RgbLibError{&RgbLibErrorNoCosignersSupplied{}}
+		return &RgbLibError{&RgbLibErrorNoConsignment{}}
 	case 115:
+		return &RgbLibError{&RgbLibErrorNoCosignersSupplied{}}
+	case 116:
 		return &RgbLibError{&RgbLibErrorNoEvmRpcUrl{
 			ChainId: FfiConverterUint64INSTANCE.Read(reader),
 		}}
-	case 116:
-		return &RgbLibError{&RgbLibErrorNoInflationAmounts{}}
 	case 117:
-		return &RgbLibError{&RgbLibErrorNoIssuanceAmounts{}}
+		return &RgbLibError{&RgbLibErrorNoInflationAmounts{}}
 	case 118:
-		return &RgbLibError{&RgbLibErrorNoKeysSupplied{}}
+		return &RgbLibError{&RgbLibErrorNoIssuanceAmounts{}}
 	case 119:
-		return &RgbLibError{&RgbLibErrorNoMaxAllocationsPerUtxo{}}
+		return &RgbLibError{&RgbLibErrorNoKeysSupplied{}}
 	case 120:
-		return &RgbLibError{&RgbLibErrorNoMedia{}}
+		return &RgbLibError{&RgbLibErrorNoMaxAllocationsPerUtxo{}}
 	case 121:
-		return &RgbLibError{&RgbLibErrorNoMintRights{}}
+		return &RgbLibError{&RgbLibErrorNoMedia{}}
 	case 122:
-		return &RgbLibError{&RgbLibErrorNoRejectListResolver{}}
+		return &RgbLibError{&RgbLibErrorNoMintRights{}}
 	case 123:
-		return &RgbLibError{&RgbLibErrorNoSupportedSchemas{}}
+		return &RgbLibError{&RgbLibErrorNoReceiveAmount{}}
 	case 124:
-		return &RgbLibError{&RgbLibErrorNoValidTransportEndpoint{}}
+		return &RgbLibError{&RgbLibErrorNoRejectListResolver{}}
 	case 125:
-		return &RgbLibError{&RgbLibErrorOffline{}}
+		return &RgbLibError{&RgbLibErrorNoSupportedSchemas{}}
 	case 126:
+		return &RgbLibError{&RgbLibErrorNoValidTransportEndpoint{}}
+	case 127:
+		return &RgbLibError{&RgbLibErrorOffline{}}
+	case 128:
 		return &RgbLibError{&RgbLibErrorOffchainTxidNotFound{
 			Txid: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 127:
-		return &RgbLibError{&RgbLibErrorOnlineNeeded{}}
-	case 128:
-		return &RgbLibError{&RgbLibErrorOperationExpired{}}
 	case 129:
-		return &RgbLibError{&RgbLibErrorOperationNotFound{}}
+		return &RgbLibError{&RgbLibErrorOnlineNeeded{}}
 	case 130:
-		return &RgbLibError{&RgbLibErrorOutputBelowDustLimit{}}
+		return &RgbLibError{&RgbLibErrorOperationExpired{}}
 	case 131:
+		return &RgbLibError{&RgbLibErrorOperationNotFound{}}
+	case 132:
+		return &RgbLibError{&RgbLibErrorOutputBelowDustLimit{}}
+	case 133:
 		return &RgbLibError{&RgbLibErrorProxy{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 132:
+	case 134:
 		return &RgbLibError{&RgbLibErrorProxyCannotChange{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 133:
-		return &RgbLibError{&RgbLibErrorProxyDraining{}}
-	case 134:
-		return &RgbLibError{&RgbLibErrorProxyTooManyMedia{}}
 	case 135:
-		return &RgbLibError{&RgbLibErrorProxyTxAlreadyReleased{}}
+		return &RgbLibError{&RgbLibErrorProxyDraining{}}
 	case 136:
+		return &RgbLibError{&RgbLibErrorProxyTooManyMedia{}}
+	case 137:
+		return &RgbLibError{&RgbLibErrorProxyTxAlreadyReleased{}}
+	case 138:
 		return &RgbLibError{&RgbLibErrorPsbtInspection{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 137:
-		return &RgbLibError{&RgbLibErrorRecipientIdAlreadyUsed{}}
-	case 138:
-		return &RgbLibError{&RgbLibErrorRecipientIdDuplicated{}}
 	case 139:
+		return &RgbLibError{&RgbLibErrorRecipientIdAlreadyUsed{}}
+	case 140:
+		return &RgbLibError{&RgbLibErrorRecipientIdDuplicated{}}
+	case 141:
 		return &RgbLibError{&RgbLibErrorRejectListService{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 140:
+	case 142:
 		return &RgbLibError{&RgbLibErrorRestClientBuild{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 141:
+	case 143:
 		return &RgbLibError{&RgbLibErrorRgbInspection{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 142:
-		return &RgbLibError{&RgbLibErrorSignedTxCleared{}}
-	case 143:
-		return &RgbLibError{&RgbLibErrorTooHighInflationAmounts{}}
 	case 144:
-		return &RgbLibError{&RgbLibErrorTooHighIssuanceAmounts{}}
+		return &RgbLibError{&RgbLibErrorSendCancelled{}}
 	case 145:
-		return &RgbLibError{&RgbLibErrorTooManyCosigners{}}
+		return &RgbLibError{&RgbLibErrorSignedTxCleared{}}
 	case 146:
-		return &RgbLibError{&RgbLibErrorTooManySignaturesInPsbt{}}
+		return &RgbLibError{&RgbLibErrorTooHighInflationAmounts{}}
 	case 147:
-		return &RgbLibError{&RgbLibErrorTransferIdDeleted{}}
+		return &RgbLibError{&RgbLibErrorTooHighIssuanceAmounts{}}
 	case 148:
-		return &RgbLibError{&RgbLibErrorTransferIdInUse{}}
+		return &RgbLibError{&RgbLibErrorTooManyCosigners{}}
 	case 149:
+		return &RgbLibError{&RgbLibErrorTooManySignaturesInPsbt{}}
+	case 150:
+		return &RgbLibError{&RgbLibErrorTransferIdDeleted{}}
+	case 151:
+		return &RgbLibError{&RgbLibErrorTransferIdInUse{}}
+	case 152:
 		return &RgbLibError{&RgbLibErrorUnknownLinkedContract{
 			ContractId: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 150:
+	case 153:
 		return &RgbLibError{&RgbLibErrorUnknownRgbSchema{
 			SchemaId: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 151:
+	case 154:
 		return &RgbLibError{&RgbLibErrorUnknownTransfer{
 			Txid: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 152:
+	case 155:
 		return &RgbLibError{&RgbLibErrorUnsupportedAddressReuse{
 			Details: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 153:
+	case 156:
 		return &RgbLibError{&RgbLibErrorUnsupportedBackupVersion{
 			Version: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 154:
+	case 157:
 		return &RgbLibError{&RgbLibErrorUnsupportedBurn{
 			AssetSchema: FfiConverterAssetSchemaINSTANCE.Read(reader),
 		}}
-	case 155:
+	case 158:
 		return &RgbLibError{&RgbLibErrorUnsupportedInflation{
 			AssetSchema: FfiConverterAssetSchemaINSTANCE.Read(reader),
 		}}
-	case 156:
+	case 159:
 		return &RgbLibError{&RgbLibErrorUnsupportedLayer1{
 			Layer1: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 157:
+	case 160:
 		return &RgbLibError{&RgbLibErrorUnsupportedLink{
 			AssetSchema: FfiConverterAssetSchemaINSTANCE.Read(reader),
 		}}
-	case 158:
+	case 161:
 		return &RgbLibError{&RgbLibErrorUnsupportedMint{
 			AssetSchema: FfiConverterAssetSchemaINSTANCE.Read(reader),
 		}}
-	case 159:
+	case 162:
 		return &RgbLibError{&RgbLibErrorUnsupportedSchema{
 			AssetSchema: FfiConverterAssetSchemaINSTANCE.Read(reader),
 		}}
-	case 160:
+	case 163:
 		return &RgbLibError{&RgbLibErrorUnsupportedTransportType{}}
-	case 161:
+	case 164:
 		return &RgbLibError{&RgbLibErrorUnsupportedWalletManifestVersion{
 			Version: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 162:
+	case 165:
+		return &RgbLibError{&RgbLibErrorWalletAlreadyOpen{
+			Path: FfiConverterStringINSTANCE.Read(reader),
+		}}
+	case 166:
 		return &RgbLibError{&RgbLibErrorWalletDirAlreadyExists{
 			Path: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 163:
+	case 167:
+		return &RgbLibError{&RgbLibErrorWalletRestoreIncomplete{
+			Path: FfiConverterStringINSTANCE.Read(reader),
+		}}
+	case 168:
 		return &RgbLibError{&RgbLibErrorWalletSettingMismatch{
 			Setting:  FfiConverterStringINSTANCE.Read(reader),
 			Expected: FfiConverterStringINSTANCE.Read(reader),
 			Provided: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 164:
+	case 169:
 		return &RgbLibError{&RgbLibErrorWatchOnly{}}
-	case 165:
+	case 170:
 		return &RgbLibError{&RgbLibErrorWrongOperation{
 			Txid: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 166:
+	case 171:
 		return &RgbLibError{&RgbLibErrorWrongPassword{}}
 	default:
 		panic(fmt.Sprintf("Unknown error code %d in FfiConverterRgbLibError.Read()", errorID))
@@ -14429,438 +14635,452 @@ func (c FfiConverterRgbLibError) Write(writer io.Writer, value *RgbLibError) {
 	case *RgbLibErrorAssetAlreadyKnown:
 		writeInt32(writer, 2)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.AssetId)
-	case *RgbLibErrorAssetNotFound:
+	case *RgbLibErrorAssetIdMismatch:
 		writeInt32(writer, 3)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Expected)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Actual)
+	case *RgbLibErrorAssetNotFound:
+		writeInt32(writer, 4)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.AssetId)
 	case *RgbLibErrorBatchTransferNotFound:
-		writeInt32(writer, 4)
+		writeInt32(writer, 5)
 		FfiConverterInt32INSTANCE.Write(writer, variantValue.Idx)
 	case *RgbLibErrorBitcoinNetworkMismatch:
-		writeInt32(writer, 5)
-	case *RgbLibErrorCannotAbortPendingVanillaTx:
 		writeInt32(writer, 6)
-	case *RgbLibErrorCannotChangeOnline:
+	case *RgbLibErrorCannotAbortPendingVanillaTx:
 		writeInt32(writer, 7)
-	case *RgbLibErrorCannotCombinePsbts:
+	case *RgbLibErrorCannotChangeOnline:
 		writeInt32(writer, 8)
-	case *RgbLibErrorCannotDeleteBatchTransfer:
+	case *RgbLibErrorCannotCombinePsbts:
 		writeInt32(writer, 9)
-	case *RgbLibErrorCannotEndTransfer:
+	case *RgbLibErrorCannotDeleteBatchTransfer:
 		writeInt32(writer, 10)
+	case *RgbLibErrorCannotEndTransfer:
+		writeInt32(writer, 11)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Txid)
 	case *RgbLibErrorCannotEstimateFees:
-		writeInt32(writer, 11)
-	case *RgbLibErrorCannotFailBatchTransfer:
 		writeInt32(writer, 12)
-	case *RgbLibErrorCannotFinalizePsbt:
+	case *RgbLibErrorCannotFailBatchTransfer:
 		writeInt32(writer, 13)
-	case *RgbLibErrorCannotLinkToItself:
+	case *RgbLibErrorCannotFinalizePsbt:
 		writeInt32(writer, 14)
-	case *RgbLibErrorCannotProvideOutOfBandAck:
+	case *RgbLibErrorCannotLinkToItself:
 		writeInt32(writer, 15)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorCannotProvideOutOfBandConsignment:
+	case *RgbLibErrorCannotProvideOutOfBandAck:
 		writeInt32(writer, 16)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorCannotReuseAddress:
+	case *RgbLibErrorCannotProvideOutOfBandConsignment:
 		writeInt32(writer, 17)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorCannotUseSchemaOnMainnet:
+	case *RgbLibErrorCannotReuseAddress:
 		writeInt32(writer, 18)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorCannotUseSchemaOnMainnet:
+		writeInt32(writer, 19)
 		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
 	case *RgbLibErrorConsignmentRejected:
-		writeInt32(writer, 19)
+		writeInt32(writer, 20)
 		FfiConverterSequenceStringINSTANCE.Write(writer, variantValue.Opouts)
 	case *RgbLibErrorConsignmentValidationFailed:
-		writeInt32(writer, 20)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorDatabase:
 		writeInt32(writer, 21)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorDuplicateProxyAuthKey:
+	case *RgbLibErrorDatabase:
 		writeInt32(writer, 22)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorEmptyFile:
+	case *RgbLibErrorDuplicateProxyAuthKey:
 		writeInt32(writer, 23)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorEmptyFile:
+		writeInt32(writer, 24)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.FilePath)
 	case *RgbLibErrorEvmChainIdMismatch:
-		writeInt32(writer, 24)
+		writeInt32(writer, 25)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.Expected)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.Actual)
 	case *RgbLibErrorExpirationInvalid:
-		writeInt32(writer, 25)
-	case *RgbLibErrorFailedBdkSync:
 		writeInt32(writer, 26)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorFailedBroadcast:
+	case *RgbLibErrorFailedBdkSync:
 		writeInt32(writer, 27)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorFailedIssuance:
+	case *RgbLibErrorFailedBroadcast:
 		writeInt32(writer, 28)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorFileAlreadyExists:
+	case *RgbLibErrorFailedIssuance:
 		writeInt32(writer, 29)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorFileAlreadyExists:
+		writeInt32(writer, 30)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Path)
 	case *RgbLibErrorFileTooLarge:
-		writeInt32(writer, 30)
+		writeInt32(writer, 31)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.FilePath)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.MaxSize)
 	case *RgbLibErrorFingerprintMismatch:
-		writeInt32(writer, 31)
-	case *RgbLibErrorHashMismatch:
 		writeInt32(writer, 32)
-	case *RgbLibErrorIo:
+	case *RgbLibErrorHashMismatch:
 		writeInt32(writer, 33)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInconsistency:
+	case *RgbLibErrorIo:
 		writeInt32(writer, 34)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorIndexer:
+	case *RgbLibErrorInconsistency:
 		writeInt32(writer, 35)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInexistentDataDir:
+	case *RgbLibErrorIndexer:
 		writeInt32(writer, 36)
-	case *RgbLibErrorInexistentWalletManifest:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorInexistentDataDir:
 		writeInt32(writer, 37)
+	case *RgbLibErrorInexistentWalletManifest:
+		writeInt32(writer, 38)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Path)
 	case *RgbLibErrorInsufficientAllocationSlots:
-		writeInt32(writer, 38)
-	case *RgbLibErrorInsufficientAssignments:
 		writeInt32(writer, 39)
+	case *RgbLibErrorInsufficientAssignments:
+		writeInt32(writer, 40)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.AssetId)
 		FfiConverterAssignmentsCollectionINSTANCE.Write(writer, variantValue.Available)
 	case *RgbLibErrorInsufficientBitcoins:
-		writeInt32(writer, 40)
+		writeInt32(writer, 41)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.Needed)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.Available)
 	case *RgbLibErrorInternal:
-		writeInt32(writer, 41)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidAddress:
 		writeInt32(writer, 42)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidAmountZero:
+	case *RgbLibErrorInvalidAddress:
 		writeInt32(writer, 43)
-	case *RgbLibErrorInvalidAssignment:
-		writeInt32(writer, 44)
-	case *RgbLibErrorInvalidAttachments:
-		writeInt32(writer, 45)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidBeforeBlock:
+	case *RgbLibErrorInvalidAmountZero:
+		writeInt32(writer, 44)
+	case *RgbLibErrorInvalidAssignment:
+		writeInt32(writer, 45)
+	case *RgbLibErrorInvalidAttachments:
 		writeInt32(writer, 46)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidBitcoinKeys:
+	case *RgbLibErrorInvalidBeforeBlock:
 		writeInt32(writer, 47)
-	case *RgbLibErrorInvalidBitcoinNetwork:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorInvalidBitcoinKeys:
 		writeInt32(writer, 48)
+	case *RgbLibErrorInvalidBitcoinNetwork:
+		writeInt32(writer, 49)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Network)
 	case *RgbLibErrorInvalidBurnReason:
-		writeInt32(writer, 49)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidColoringInfo:
 		writeInt32(writer, 50)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidConsignment:
+	case *RgbLibErrorInvalidColoringInfo:
 		writeInt32(writer, 51)
-	case *RgbLibErrorInvalidContentSignature:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorInvalidConsignment:
 		writeInt32(writer, 52)
-	case *RgbLibErrorInvalidContract:
+	case *RgbLibErrorInvalidContentSignature:
 		writeInt32(writer, 53)
+	case *RgbLibErrorInvalidContract:
+		writeInt32(writer, 54)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.FilePath)
 	case *RgbLibErrorInvalidContractId:
-		writeInt32(writer, 54)
+		writeInt32(writer, 55)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.ContractId)
 	case *RgbLibErrorInvalidCosigner:
-		writeInt32(writer, 55)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidDetails:
 		writeInt32(writer, 56)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidElectrum:
+	case *RgbLibErrorInvalidDetails:
 		writeInt32(writer, 57)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidEncryptedBlob:
+	case *RgbLibErrorInvalidElectrum:
 		writeInt32(writer, 58)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidEndpointAuthSignature:
+	case *RgbLibErrorInvalidEncryptedBlob:
 		writeInt32(writer, 59)
-	case *RgbLibErrorInvalidEstimationBlocks:
-		writeInt32(writer, 60)
-	case *RgbLibErrorInvalidEvmChain:
-		writeInt32(writer, 61)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidEvmContractAddress:
+	case *RgbLibErrorInvalidEndpointAuthSignature:
+		writeInt32(writer, 60)
+	case *RgbLibErrorInvalidEstimationBlocks:
+		writeInt32(writer, 61)
+	case *RgbLibErrorInvalidEvmChain:
 		writeInt32(writer, 62)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidEvmRpcUrl:
+	case *RgbLibErrorInvalidEvmContractAddress:
 		writeInt32(writer, 63)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidExpiration:
+	case *RgbLibErrorInvalidEvmRpcUrl:
 		writeInt32(writer, 64)
-	case *RgbLibErrorInvalidFeeRate:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorInvalidExpiration:
 		writeInt32(writer, 65)
+	case *RgbLibErrorInvalidFeeRate:
+		writeInt32(writer, 66)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorInvalidFilePath:
-		writeInt32(writer, 66)
+		writeInt32(writer, 67)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.FilePath)
 	case *RgbLibErrorInvalidFingerprint:
-		writeInt32(writer, 67)
-	case *RgbLibErrorInvalidIndexer:
 		writeInt32(writer, 68)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidInvoice:
+	case *RgbLibErrorInvalidIndexer:
 		writeInt32(writer, 69)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidLinkedContract:
+	case *RgbLibErrorInvalidInvoice:
 		writeInt32(writer, 70)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorInvalidLinkedContract:
+		writeInt32(writer, 71)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.ContractId)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorInvalidMnemonic:
-		writeInt32(writer, 71)
+		writeInt32(writer, 72)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorInvalidMultisigThreshold:
-		writeInt32(writer, 72)
+		writeInt32(writer, 73)
 		FfiConverterUint8INSTANCE.Write(writer, variantValue.Required)
 		FfiConverterUint8INSTANCE.Write(writer, variantValue.Total)
 	case *RgbLibErrorInvalidName:
-		writeInt32(writer, 73)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidPrecision:
 		writeInt32(writer, 74)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidProxyAuthKey:
+	case *RgbLibErrorInvalidPrecision:
 		writeInt32(writer, 75)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidProxyAuthSignature:
+	case *RgbLibErrorInvalidProxyAuthKey:
 		writeInt32(writer, 76)
-	case *RgbLibErrorInvalidProxyProtocol:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorInvalidProxyAuthSignature:
 		writeInt32(writer, 77)
+	case *RgbLibErrorInvalidProxyProtocol:
+		writeInt32(writer, 78)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Version)
 	case *RgbLibErrorInvalidPsbt:
-		writeInt32(writer, 78)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidPubkey:
 		writeInt32(writer, 79)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidQuota:
+	case *RgbLibErrorInvalidPubkey:
 		writeInt32(writer, 80)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidRecipientData:
+	case *RgbLibErrorInvalidQuota:
 		writeInt32(writer, 81)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidRecipientId:
+	case *RgbLibErrorInvalidRecipientData:
 		writeInt32(writer, 82)
-	case *RgbLibErrorInvalidRecipientMap:
-		writeInt32(writer, 83)
-	case *RgbLibErrorInvalidRecipientNetwork:
-		writeInt32(writer, 84)
-	case *RgbLibErrorInvalidRejectList:
-		writeInt32(writer, 85)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidRejectListUrl:
+	case *RgbLibErrorInvalidRecipientId:
+		writeInt32(writer, 83)
+	case *RgbLibErrorInvalidRecipientMap:
+		writeInt32(writer, 84)
+	case *RgbLibErrorInvalidRecipientNetwork:
+		writeInt32(writer, 85)
+	case *RgbLibErrorInvalidRejectList:
 		writeInt32(writer, 86)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidTicker:
+	case *RgbLibErrorInvalidRejectListUrl:
 		writeInt32(writer, 87)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidTransportEndpoint:
+	case *RgbLibErrorInvalidTicker:
 		writeInt32(writer, 88)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidTransportEndpoints:
+	case *RgbLibErrorInvalidTransportEndpoint:
 		writeInt32(writer, 89)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorInvalidTxid:
+	case *RgbLibErrorInvalidTransportEndpoints:
 		writeInt32(writer, 90)
-	case *RgbLibErrorInvalidVanillaKeychain:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorInvalidTxid:
 		writeInt32(writer, 91)
-	case *RgbLibErrorInvalidWitnessVersion:
+	case *RgbLibErrorInvalidVanillaKeychain:
 		writeInt32(writer, 92)
+	case *RgbLibErrorInvalidWitnessVersion:
+		writeInt32(writer, 93)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.WitnessVersion)
 	case *RgbLibErrorInvoiceExpired:
-		writeInt32(writer, 93)
-	case *RgbLibErrorInvoiceNotReserved:
 		writeInt32(writer, 94)
-	case *RgbLibErrorInvoiceQuotaExceeded:
+	case *RgbLibErrorInvoiceNotReserved:
 		writeInt32(writer, 95)
-	case *RgbLibErrorLastMintRight:
+	case *RgbLibErrorInvoiceQuotaExceeded:
 		writeInt32(writer, 96)
-	case *RgbLibErrorMaxFeeExceeded:
+	case *RgbLibErrorLastMintRight:
 		writeInt32(writer, 97)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Txid)
-	case *RgbLibErrorMinFeeNotMet:
+	case *RgbLibErrorMaxFeeExceeded:
 		writeInt32(writer, 98)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Txid)
-	case *RgbLibErrorMintLockExpired:
+	case *RgbLibErrorMinFeeNotMet:
 		writeInt32(writer, 99)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Txid)
+	case *RgbLibErrorMintLockExpired:
+		writeInt32(writer, 100)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Opid)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.BeforeBlock)
 	case *RgbLibErrorMintLockNotFound:
-		writeInt32(writer, 100)
+		writeInt32(writer, 101)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Opid)
 	case *RgbLibErrorMultisigCannotMarkOperationProcessed:
-		writeInt32(writer, 101)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorMultisigCannotRespondToOperation:
 		writeInt32(writer, 102)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorMultisigHubService:
+	case *RgbLibErrorMultisigCannotRespondToOperation:
 		writeInt32(writer, 103)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorMultisigLegacyOperation:
+	case *RgbLibErrorMultisigHubService:
 		writeInt32(writer, 104)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorMultisigLegacyOperation:
+		writeInt32(writer, 105)
 		FfiConverterInt32INSTANCE.Write(writer, variantValue.OperationIdx)
 	case *RgbLibErrorMultisigOperationInProgress:
-		writeInt32(writer, 105)
-	case *RgbLibErrorMultisigOperationNotFound:
 		writeInt32(writer, 106)
+	case *RgbLibErrorMultisigOperationNotFound:
+		writeInt32(writer, 107)
 		FfiConverterInt32INSTANCE.Write(writer, variantValue.OperationIdx)
 	case *RgbLibErrorMultisigTransferStatusMismatch:
-		writeInt32(writer, 107)
-	case *RgbLibErrorMultisigUnexpectedData:
 		writeInt32(writer, 108)
+	case *RgbLibErrorMultisigUnexpectedData:
+		writeInt32(writer, 109)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorMultisigUserNotCosigner:
-		writeInt32(writer, 109)
-	case *RgbLibErrorNetwork:
 		writeInt32(writer, 110)
+	case *RgbLibErrorNetwork:
+		writeInt32(writer, 111)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorNoClaimResolver:
-		writeInt32(writer, 111)
-	case *RgbLibErrorNoBurnAmount:
 		writeInt32(writer, 112)
-	case *RgbLibErrorNoConsignment:
+	case *RgbLibErrorNoBurnAmount:
 		writeInt32(writer, 113)
-	case *RgbLibErrorNoCosignersSupplied:
+	case *RgbLibErrorNoConsignment:
 		writeInt32(writer, 114)
-	case *RgbLibErrorNoEvmRpcUrl:
+	case *RgbLibErrorNoCosignersSupplied:
 		writeInt32(writer, 115)
+	case *RgbLibErrorNoEvmRpcUrl:
+		writeInt32(writer, 116)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.ChainId)
 	case *RgbLibErrorNoInflationAmounts:
-		writeInt32(writer, 116)
-	case *RgbLibErrorNoIssuanceAmounts:
 		writeInt32(writer, 117)
-	case *RgbLibErrorNoKeysSupplied:
+	case *RgbLibErrorNoIssuanceAmounts:
 		writeInt32(writer, 118)
-	case *RgbLibErrorNoMaxAllocationsPerUtxo:
+	case *RgbLibErrorNoKeysSupplied:
 		writeInt32(writer, 119)
-	case *RgbLibErrorNoMedia:
+	case *RgbLibErrorNoMaxAllocationsPerUtxo:
 		writeInt32(writer, 120)
-	case *RgbLibErrorNoMintRights:
+	case *RgbLibErrorNoMedia:
 		writeInt32(writer, 121)
-	case *RgbLibErrorNoRejectListResolver:
+	case *RgbLibErrorNoMintRights:
 		writeInt32(writer, 122)
-	case *RgbLibErrorNoSupportedSchemas:
+	case *RgbLibErrorNoReceiveAmount:
 		writeInt32(writer, 123)
-	case *RgbLibErrorNoValidTransportEndpoint:
+	case *RgbLibErrorNoRejectListResolver:
 		writeInt32(writer, 124)
-	case *RgbLibErrorOffline:
+	case *RgbLibErrorNoSupportedSchemas:
 		writeInt32(writer, 125)
-	case *RgbLibErrorOffchainTxidNotFound:
+	case *RgbLibErrorNoValidTransportEndpoint:
 		writeInt32(writer, 126)
+	case *RgbLibErrorOffline:
+		writeInt32(writer, 127)
+	case *RgbLibErrorOffchainTxidNotFound:
+		writeInt32(writer, 128)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Txid)
 	case *RgbLibErrorOnlineNeeded:
-		writeInt32(writer, 127)
-	case *RgbLibErrorOperationExpired:
-		writeInt32(writer, 128)
-	case *RgbLibErrorOperationNotFound:
 		writeInt32(writer, 129)
-	case *RgbLibErrorOutputBelowDustLimit:
+	case *RgbLibErrorOperationExpired:
 		writeInt32(writer, 130)
-	case *RgbLibErrorProxy:
+	case *RgbLibErrorOperationNotFound:
 		writeInt32(writer, 131)
+	case *RgbLibErrorOutputBelowDustLimit:
+		writeInt32(writer, 132)
+	case *RgbLibErrorProxy:
+		writeInt32(writer, 133)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorProxyCannotChange:
-		writeInt32(writer, 132)
+		writeInt32(writer, 134)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorProxyDraining:
-		writeInt32(writer, 133)
-	case *RgbLibErrorProxyTooManyMedia:
-		writeInt32(writer, 134)
-	case *RgbLibErrorProxyTxAlreadyReleased:
 		writeInt32(writer, 135)
-	case *RgbLibErrorPsbtInspection:
+	case *RgbLibErrorProxyTooManyMedia:
 		writeInt32(writer, 136)
+	case *RgbLibErrorProxyTxAlreadyReleased:
+		writeInt32(writer, 137)
+	case *RgbLibErrorPsbtInspection:
+		writeInt32(writer, 138)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorRecipientIdAlreadyUsed:
-		writeInt32(writer, 137)
-	case *RgbLibErrorRecipientIdDuplicated:
-		writeInt32(writer, 138)
-	case *RgbLibErrorRejectListService:
 		writeInt32(writer, 139)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorRestClientBuild:
+	case *RgbLibErrorRecipientIdDuplicated:
 		writeInt32(writer, 140)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorRgbInspection:
+	case *RgbLibErrorRejectListService:
 		writeInt32(writer, 141)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
-	case *RgbLibErrorSignedTxCleared:
+	case *RgbLibErrorRestClientBuild:
 		writeInt32(writer, 142)
-	case *RgbLibErrorTooHighInflationAmounts:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorRgbInspection:
 		writeInt32(writer, 143)
-	case *RgbLibErrorTooHighIssuanceAmounts:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
+	case *RgbLibErrorSendCancelled:
 		writeInt32(writer, 144)
-	case *RgbLibErrorTooManyCosigners:
+	case *RgbLibErrorSignedTxCleared:
 		writeInt32(writer, 145)
-	case *RgbLibErrorTooManySignaturesInPsbt:
+	case *RgbLibErrorTooHighInflationAmounts:
 		writeInt32(writer, 146)
-	case *RgbLibErrorTransferIdDeleted:
+	case *RgbLibErrorTooHighIssuanceAmounts:
 		writeInt32(writer, 147)
-	case *RgbLibErrorTransferIdInUse:
+	case *RgbLibErrorTooManyCosigners:
 		writeInt32(writer, 148)
-	case *RgbLibErrorUnknownLinkedContract:
+	case *RgbLibErrorTooManySignaturesInPsbt:
 		writeInt32(writer, 149)
+	case *RgbLibErrorTransferIdDeleted:
+		writeInt32(writer, 150)
+	case *RgbLibErrorTransferIdInUse:
+		writeInt32(writer, 151)
+	case *RgbLibErrorUnknownLinkedContract:
+		writeInt32(writer, 152)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.ContractId)
 	case *RgbLibErrorUnknownRgbSchema:
-		writeInt32(writer, 150)
+		writeInt32(writer, 153)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.SchemaId)
 	case *RgbLibErrorUnknownTransfer:
-		writeInt32(writer, 151)
+		writeInt32(writer, 154)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Txid)
 	case *RgbLibErrorUnsupportedAddressReuse:
-		writeInt32(writer, 152)
+		writeInt32(writer, 155)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 	case *RgbLibErrorUnsupportedBackupVersion:
-		writeInt32(writer, 153)
+		writeInt32(writer, 156)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Version)
 	case *RgbLibErrorUnsupportedBurn:
-		writeInt32(writer, 154)
-		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
-	case *RgbLibErrorUnsupportedInflation:
-		writeInt32(writer, 155)
-		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
-	case *RgbLibErrorUnsupportedLayer1:
-		writeInt32(writer, 156)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Layer1)
-	case *RgbLibErrorUnsupportedLink:
 		writeInt32(writer, 157)
 		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
-	case *RgbLibErrorUnsupportedMint:
+	case *RgbLibErrorUnsupportedInflation:
 		writeInt32(writer, 158)
 		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
-	case *RgbLibErrorUnsupportedSchema:
+	case *RgbLibErrorUnsupportedLayer1:
 		writeInt32(writer, 159)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Layer1)
+	case *RgbLibErrorUnsupportedLink:
+		writeInt32(writer, 160)
+		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
+	case *RgbLibErrorUnsupportedMint:
+		writeInt32(writer, 161)
+		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
+	case *RgbLibErrorUnsupportedSchema:
+		writeInt32(writer, 162)
 		FfiConverterAssetSchemaINSTANCE.Write(writer, variantValue.AssetSchema)
 	case *RgbLibErrorUnsupportedTransportType:
-		writeInt32(writer, 160)
+		writeInt32(writer, 163)
 	case *RgbLibErrorUnsupportedWalletManifestVersion:
-		writeInt32(writer, 161)
+		writeInt32(writer, 164)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Version)
+	case *RgbLibErrorWalletAlreadyOpen:
+		writeInt32(writer, 165)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Path)
 	case *RgbLibErrorWalletDirAlreadyExists:
-		writeInt32(writer, 162)
+		writeInt32(writer, 166)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Path)
+	case *RgbLibErrorWalletRestoreIncomplete:
+		writeInt32(writer, 167)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Path)
 	case *RgbLibErrorWalletSettingMismatch:
-		writeInt32(writer, 163)
+		writeInt32(writer, 168)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Setting)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Expected)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Provided)
 	case *RgbLibErrorWatchOnly:
-		writeInt32(writer, 164)
+		writeInt32(writer, 169)
 	case *RgbLibErrorWrongOperation:
-		writeInt32(writer, 165)
+		writeInt32(writer, 170)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Txid)
 	case *RgbLibErrorWrongPassword:
-		writeInt32(writer, 166)
+		writeInt32(writer, 171)
 	default:
 		_ = variantValue
 		panic(fmt.Sprintf("invalid error value `%v` in FfiConverterRgbLibError.Write", value))
@@ -14874,6 +15094,8 @@ func (_ FfiDestroyerRgbLibError) Destroy(value *RgbLibError) {
 	case RgbLibErrorAllocationsAlreadyAvailable:
 		variantValue.destroy()
 	case RgbLibErrorAssetAlreadyKnown:
+		variantValue.destroy()
+	case RgbLibErrorAssetIdMismatch:
 		variantValue.destroy()
 	case RgbLibErrorAssetNotFound:
 		variantValue.destroy()
@@ -15113,6 +15335,8 @@ func (_ FfiDestroyerRgbLibError) Destroy(value *RgbLibError) {
 		variantValue.destroy()
 	case RgbLibErrorNoMintRights:
 		variantValue.destroy()
+	case RgbLibErrorNoReceiveAmount:
+		variantValue.destroy()
 	case RgbLibErrorNoRejectListResolver:
 		variantValue.destroy()
 	case RgbLibErrorNoSupportedSchemas:
@@ -15152,6 +15376,8 @@ func (_ FfiDestroyerRgbLibError) Destroy(value *RgbLibError) {
 	case RgbLibErrorRestClientBuild:
 		variantValue.destroy()
 	case RgbLibErrorRgbInspection:
+		variantValue.destroy()
+	case RgbLibErrorSendCancelled:
 		variantValue.destroy()
 	case RgbLibErrorSignedTxCleared:
 		variantValue.destroy()
@@ -15193,7 +15419,11 @@ func (_ FfiDestroyerRgbLibError) Destroy(value *RgbLibError) {
 		variantValue.destroy()
 	case RgbLibErrorUnsupportedWalletManifestVersion:
 		variantValue.destroy()
+	case RgbLibErrorWalletAlreadyOpen:
+		variantValue.destroy()
 	case RgbLibErrorWalletDirAlreadyExists:
+		variantValue.destroy()
+	case RgbLibErrorWalletRestoreIncomplete:
 		variantValue.destroy()
 	case RgbLibErrorWalletSettingMismatch:
 		variantValue.destroy()
@@ -16051,11 +16281,13 @@ type WitnessValidationStatus interface {
 type WitnessValidationStatusMined struct {
 	Height    uint32
 	Timestamp int64
+	BlockHash *string
 }
 
 func (e WitnessValidationStatusMined) Destroy() {
 	FfiDestroyerUint32{}.Destroy(e.Height)
 	FfiDestroyerInt64{}.Destroy(e.Timestamp)
+	FfiDestroyerOptionalString{}.Destroy(e.BlockHash)
 }
 
 type WitnessValidationStatusTentative struct {
@@ -16098,6 +16330,7 @@ func (FfiConverterWitnessValidationStatus) Read(reader io.Reader) WitnessValidat
 		return WitnessValidationStatusMined{
 			FfiConverterUint32INSTANCE.Read(reader),
 			FfiConverterInt64INSTANCE.Read(reader),
+			FfiConverterOptionalStringINSTANCE.Read(reader),
 		}
 	case 2:
 		return WitnessValidationStatusTentative{}
@@ -16116,6 +16349,7 @@ func (FfiConverterWitnessValidationStatus) Write(writer io.Writer, value Witness
 		writeInt32(writer, 1)
 		FfiConverterUint32INSTANCE.Write(writer, variant_value.Height)
 		FfiConverterInt64INSTANCE.Write(writer, variant_value.Timestamp)
+		FfiConverterOptionalStringINSTANCE.Write(writer, variant_value.BlockHash)
 	case WitnessValidationStatusTentative:
 		writeInt32(writer, 2)
 	case WitnessValidationStatusIgnored:
@@ -16454,6 +16688,47 @@ type FfiDestroyerOptionalBlockTime struct{}
 func (_ FfiDestroyerOptionalBlockTime) Destroy(value *BlockTime) {
 	if value != nil {
 		FfiDestroyerBlockTime{}.Destroy(*value)
+	}
+}
+
+type FfiConverterOptionalConsignmentInspection struct{}
+
+var FfiConverterOptionalConsignmentInspectionINSTANCE = FfiConverterOptionalConsignmentInspection{}
+
+func (c FfiConverterOptionalConsignmentInspection) Lift(rb RustBufferI) *ConsignmentInspection {
+	return LiftFromRustBuffer[*ConsignmentInspection](c, rb)
+}
+
+func (_ FfiConverterOptionalConsignmentInspection) Read(reader io.Reader) *ConsignmentInspection {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterConsignmentInspectionINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalConsignmentInspection) Lower(value *ConsignmentInspection) C.RustBuffer {
+	return LowerIntoRustBuffer[*ConsignmentInspection](c, value)
+}
+
+func (c FfiConverterOptionalConsignmentInspection) LowerExternal(value *ConsignmentInspection) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*ConsignmentInspection](c, value))
+}
+
+func (_ FfiConverterOptionalConsignmentInspection) Write(writer io.Writer, value *ConsignmentInspection) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterConsignmentInspectionINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalConsignmentInspection struct{}
+
+func (_ FfiDestroyerOptionalConsignmentInspection) Destroy(value *ConsignmentInspection) {
+	if value != nil {
+		FfiDestroyerConsignmentInspection{}.Destroy(*value)
 	}
 }
 
@@ -16990,6 +17265,47 @@ func (_ FfiDestroyerOptionalBitcoindAuth) Destroy(value *BitcoindAuth) {
 	}
 }
 
+type FfiConverterOptionalBundleFilter struct{}
+
+var FfiConverterOptionalBundleFilterINSTANCE = FfiConverterOptionalBundleFilter{}
+
+func (c FfiConverterOptionalBundleFilter) Lift(rb RustBufferI) *BundleFilter {
+	return LiftFromRustBuffer[*BundleFilter](c, rb)
+}
+
+func (_ FfiConverterOptionalBundleFilter) Read(reader io.Reader) *BundleFilter {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterBundleFilterINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalBundleFilter) Lower(value *BundleFilter) C.RustBuffer {
+	return LowerIntoRustBuffer[*BundleFilter](c, value)
+}
+
+func (c FfiConverterOptionalBundleFilter) LowerExternal(value *BundleFilter) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*BundleFilter](c, value))
+}
+
+func (_ FfiConverterOptionalBundleFilter) Write(writer io.Writer, value *BundleFilter) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterBundleFilterINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalBundleFilter struct{}
+
+func (_ FfiDestroyerOptionalBundleFilter) Destroy(value *BundleFilter) {
+	if value != nil {
+		FfiDestroyerBundleFilter{}.Destroy(*value)
+	}
+}
+
 type FfiConverterOptionalEncryption struct{}
 
 var FfiConverterOptionalEncryptionINSTANCE = FfiConverterOptionalEncryption{}
@@ -17028,6 +17344,47 @@ type FfiDestroyerOptionalEncryption struct{}
 func (_ FfiDestroyerOptionalEncryption) Destroy(value *Encryption) {
 	if value != nil {
 		FfiDestroyerEncryption{}.Destroy(*value)
+	}
+}
+
+type FfiConverterOptionalReceiveAmountPolicy struct{}
+
+var FfiConverterOptionalReceiveAmountPolicyINSTANCE = FfiConverterOptionalReceiveAmountPolicy{}
+
+func (c FfiConverterOptionalReceiveAmountPolicy) Lift(rb RustBufferI) *ReceiveAmountPolicy {
+	return LiftFromRustBuffer[*ReceiveAmountPolicy](c, rb)
+}
+
+func (_ FfiConverterOptionalReceiveAmountPolicy) Read(reader io.Reader) *ReceiveAmountPolicy {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterReceiveAmountPolicyINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalReceiveAmountPolicy) Lower(value *ReceiveAmountPolicy) C.RustBuffer {
+	return LowerIntoRustBuffer[*ReceiveAmountPolicy](c, value)
+}
+
+func (c FfiConverterOptionalReceiveAmountPolicy) LowerExternal(value *ReceiveAmountPolicy) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*ReceiveAmountPolicy](c, value))
+}
+
+func (_ FfiConverterOptionalReceiveAmountPolicy) Write(writer io.Writer, value *ReceiveAmountPolicy) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterReceiveAmountPolicyINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalReceiveAmountPolicy struct{}
+
+func (_ FfiDestroyerOptionalReceiveAmountPolicy) Destroy(value *ReceiveAmountPolicy) {
+	if value != nil {
+		FfiDestroyerReceiveAmountPolicy{}.Destroy(*value)
 	}
 }
 
@@ -17397,6 +17754,47 @@ type FfiDestroyerOptionalSequenceAssetUda struct{}
 func (_ FfiDestroyerOptionalSequenceAssetUda) Destroy(value *[]AssetUda) {
 	if value != nil {
 		FfiDestroyerSequenceAssetUda{}.Destroy(*value)
+	}
+}
+
+type FfiConverterOptionalMapStringAssetSchema struct{}
+
+var FfiConverterOptionalMapStringAssetSchemaINSTANCE = FfiConverterOptionalMapStringAssetSchema{}
+
+func (c FfiConverterOptionalMapStringAssetSchema) Lift(rb RustBufferI) *map[string]AssetSchema {
+	return LiftFromRustBuffer[*map[string]AssetSchema](c, rb)
+}
+
+func (_ FfiConverterOptionalMapStringAssetSchema) Read(reader io.Reader) *map[string]AssetSchema {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterMapStringAssetSchemaINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalMapStringAssetSchema) Lower(value *map[string]AssetSchema) C.RustBuffer {
+	return LowerIntoRustBuffer[*map[string]AssetSchema](c, value)
+}
+
+func (c FfiConverterOptionalMapStringAssetSchema) LowerExternal(value *map[string]AssetSchema) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*map[string]AssetSchema](c, value))
+}
+
+func (_ FfiConverterOptionalMapStringAssetSchema) Write(writer io.Writer, value *map[string]AssetSchema) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterMapStringAssetSchemaINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalMapStringAssetSchema struct{}
+
+func (_ FfiDestroyerOptionalMapStringAssetSchema) Destroy(value *map[string]AssetSchema) {
+	if value != nil {
+		FfiDestroyerMapStringAssetSchema{}.Destroy(*value)
 	}
 }
 
@@ -19238,6 +19636,54 @@ func (_ FfiDestroyerMapStringString) Destroy(mapValue map[string]string) {
 	}
 }
 
+type FfiConverterMapStringAssetSchema struct{}
+
+var FfiConverterMapStringAssetSchemaINSTANCE = FfiConverterMapStringAssetSchema{}
+
+func (c FfiConverterMapStringAssetSchema) Lift(rb RustBufferI) map[string]AssetSchema {
+	return LiftFromRustBuffer[map[string]AssetSchema](c, rb)
+}
+
+func (_ FfiConverterMapStringAssetSchema) Read(reader io.Reader) map[string]AssetSchema {
+	result := make(map[string]AssetSchema)
+	length := readInt32(reader)
+	for i := int32(0); i < length; i++ {
+		key := FfiConverterStringINSTANCE.Read(reader)
+		value := FfiConverterAssetSchemaINSTANCE.Read(reader)
+		result[key] = value
+	}
+	return result
+}
+
+func (c FfiConverterMapStringAssetSchema) Lower(value map[string]AssetSchema) C.RustBuffer {
+	return LowerIntoRustBuffer[map[string]AssetSchema](c, value)
+}
+
+func (c FfiConverterMapStringAssetSchema) LowerExternal(value map[string]AssetSchema) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[map[string]AssetSchema](c, value))
+}
+
+func (_ FfiConverterMapStringAssetSchema) Write(writer io.Writer, mapValue map[string]AssetSchema) {
+	if len(mapValue) > math.MaxInt32 {
+		panic("map[string]AssetSchema is too large to fit into Int32")
+	}
+
+	writeInt32(writer, int32(len(mapValue)))
+	for key, value := range mapValue {
+		FfiConverterStringINSTANCE.Write(writer, key)
+		FfiConverterAssetSchemaINSTANCE.Write(writer, value)
+	}
+}
+
+type FfiDestroyerMapStringAssetSchema struct{}
+
+func (_ FfiDestroyerMapStringAssetSchema) Destroy(mapValue map[string]AssetSchema) {
+	for key, value := range mapValue {
+		FfiDestroyerString{}.Destroy(key)
+		FfiDestroyerAssetSchema{}.Destroy(value)
+	}
+}
+
 type FfiConverterMapStringSequenceRecipient struct{}
 
 var FfiConverterMapStringSequenceRecipientINSTANCE = FfiConverterMapStringSequenceRecipient{}
@@ -19336,10 +19782,10 @@ func InspectConsignment(consignmentPath string, bundleFilter BundleFilter) (Cons
 	}
 }
 
-func InspectFascia(psbt string, fasciaPath string, entropy *uint64, maxFasciaSize uint64, maxBundles uint32, bitcoinNetwork BitcoinNetwork) (RgbInspection, error) {
+func InspectFascia(psbt string, fasciaPath string, entropy *uint64, maxFasciaSize uint64, maxBundles uint32, bitcoinNetwork BitcoinNetwork, assetSchemas *map[string]AssetSchema) (RgbInspection, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
-			inner: C.uniffi_rgblibuniffi_fn_func_inspect_fascia(FfiConverterStringINSTANCE.Lower(psbt), FfiConverterStringINSTANCE.Lower(fasciaPath), FfiConverterOptionalUint64INSTANCE.Lower(entropy), FfiConverterUint64INSTANCE.Lower(maxFasciaSize), FfiConverterUint32INSTANCE.Lower(maxBundles), FfiConverterBitcoinNetworkINSTANCE.Lower(bitcoinNetwork), _uniffiStatus),
+			inner: C.uniffi_rgblibuniffi_fn_func_inspect_fascia(FfiConverterStringINSTANCE.Lower(psbt), FfiConverterStringINSTANCE.Lower(fasciaPath), FfiConverterOptionalUint64INSTANCE.Lower(entropy), FfiConverterUint64INSTANCE.Lower(maxFasciaSize), FfiConverterUint32INSTANCE.Lower(maxBundles), FfiConverterBitcoinNetworkINSTANCE.Lower(bitcoinNetwork), FfiConverterOptionalMapStringAssetSchemaINSTANCE.Lower(assetSchemas), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
