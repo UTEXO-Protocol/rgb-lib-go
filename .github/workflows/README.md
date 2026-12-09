@@ -46,7 +46,9 @@ It's triggered via `workflow_dispatch` with two inputs:
 When `source_sha` is set, the `mode` job routes the whole run to this path
 and skips `generate`/`build`/`release` (the download-mode jobs):
 
-1. `sub-meta` resolves and validates the inputs (branch, source_sha, tag)
+1. `sub-meta` validates branch, full source SHA and tag, and resolves one
+   immutable target-branch commit for all subsequent jobs. A concurrent branch
+   update makes the final non-force push fail; rerun from the new head.
 2. `sub-bindings` checks out `release/upstream` with the submodule, pins
    `rgb-lib` to `source_sha`, and generates `rgb_lib.go` / `rgb_lib.h` —
    **note**: this must run with `working-directory:
@@ -59,17 +61,20 @@ and skips `generate`/`build`/`release` (the download-mode jobs):
    (`x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` via cross-gcc,
    `aarch64-apple-darwin` on a macOS runner) — no caching, ~5-7 min per
    target on a cold run
-4. `sub-finalize` downloads all four artifacts, updates the submodule
+4. `sub-test` executes initialization/checksums and native calls on matching
+   Linux amd64, Linux arm64 and macOS arm64 runners. It uses only artifacts
+   from this run. A failure blocks publication.
+5. `sub-finalize` downloads all four artifacts, updates the submodule
    pointer, and pushes **one commit** to `release/upstream` containing
    `rgb_lib.go`, `rgb_lib.h`, `lib/librgblibuniffi.so`,
    `lib/librgblibuniffi_arm64.so`, `lib/librgblibuniffi.dylib`, and the
    bumped submodule pointer — then creates and pushes the git tag on that
    commit
-5. `sub-release` packages the same bindings + libraries into three
+6. `sub-release` packages the same bindings + libraries into three
    per-platform zips and publishes a prerelease GitHub Release on the tag
 
 This mode intentionally sets up no SSH keys or deploy keys — the target
-commit's dependencies must resolve from crates.io on their own, or the
+commit's dependencies must resolve from crates.io or public Git repositories, or the
 `sub-bindings`/`sub-build-native` jobs will fail. (`RUNBOOK.md` has the
 exact check to run before triggering a build.)
 
@@ -113,18 +118,34 @@ Tests the Go bindings using **local** (checked out) code.
 
 - **Trigger**: push to `main`, PRs to `main`, after release workflow, or manually
 - **What it does**:
-  1. Downloads native library from latest `rgb-lib` release
+  1. Uses the native library committed on the checked-out branch
   2. Builds the Go package
   3. Runs `lib_test` against the local code (`go mod edit -replace`)
   4. Tests on Ubuntu and macOS
 
-## test_tag.yml — Test Library (published tag)
+## test_tag.yml — Existing published integration tests
 
-Tests the **published** Go module version — simulates what end users do.
+The existing workflow runs the signet `lib_test` integration suite after a
+release or manually. It retains its existing version-selection behavior
+and requires the `TEST_*` secrets.
 
-- **Trigger**: push of a `v*` tag (i.e. right after a release)
-- **What it does**:
-  1. Downloads native library from latest `rgb-lib` release
-  2. Installs the tagged version via `go get @<tag>` with `GOPROXY=direct`
-  3. Runs `lib_test` against the published module
-  4. Tests on Ubuntu and macOS
+## verify_release_load.yml — Exact published tag smoke test
+
+The submodule release path calls this workflow explicitly with the exact tag
+created by that run. It can also run manually for tags containing the new
+smoke test. It never falls back to latest and needs no wallet secrets.
+
+1. Checks out that tag and downloads its matching release assets.
+2. Runs `TestNativeLibraryLoad` against the downloaded library.
+3. Uses a fresh consumer/module cache to `go get` the exact tag and load it.
+
+Post-publication failure does not retract the tag: consumers should wait
+for a green complete run. Download-mode release behavior is unchanged.
+
+## Generator compatibility
+
+The submodule path and Makefile use `scripts/install-go-bindgen.sh`, which
+selects the generator from the source `bindings/uniffi/Cargo.lock`. Version
+0.32.0 uses the pinned upstream Go bindgen; 0.33.0 applies a tracked
+compatibility patch to that commit. Unknown versions fail. See
+[patches/README.md](../../patches/README.md).

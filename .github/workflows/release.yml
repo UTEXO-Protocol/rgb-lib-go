@@ -430,18 +430,30 @@ jobs:
       branch: ${{ steps.ctx.outputs.branch }}
       source_sha: ${{ steps.ctx.outputs.source_sha }}
       tag: ${{ steps.ctx.outputs.tag }}
+      head_sha: ${{ steps.revision.outputs.sha }}
     steps:
       - id: ctx
         shell: bash
+        env:
+          BRANCH: ${{ inputs.branch }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          TAG: ${{ inputs.tag }}
         run: |
-          BRANCH="${{ inputs.branch }}"
-          echo "branch=${BRANCH:-release/upstream}" >> "$GITHUB_OUTPUT"
-          echo "source_sha=${{ inputs.source_sha }}" >> "$GITHUB_OUTPUT"
-          if [ -z "${{ inputs.tag }}" ]; then
-            echo "::error::'tag' input is required in submodule build mode"
+          BRANCH="${BRANCH:-release/upstream}"
+          git check-ref-format "refs/heads/$BRANCH"
+          git check-ref-format "refs/tags/$TAG"
+          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "::error::source_sha must be a full 40-character commit SHA"
             exit 1
           fi
-          echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.ctx.outputs.branch }}
+      - id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   sub-bindings:
     name: Generate Go bindings (submodule)
@@ -451,7 +463,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sub-meta.outputs.branch }}
+          ref: ${{ needs.sub-meta.outputs.head_sha }}
           submodules: recursive
 
       - name: Pin submodule to target commit
@@ -465,8 +477,7 @@ jobs:
 
       - name: Install uniffi-bindgen-go
         run: |
-          cargo install --git "${{ env.UNIFFI_BINDGEN_GO_GIT }}" \
-            --rev "${{ env.UNIFFI_BINDGEN_GO_REV }}" uniffi-bindgen-go
+          bash scripts/install-go-bindgen.sh rgb-lib/bindings/uniffi
         shell: bash
 
       - name: Generate bindings
@@ -495,15 +506,7 @@ jobs:
 
       - name: Add CGo LDFLAGS to the preamble
         run: |
-          python3 - <<'PY'
-          import pathlib
-          p = pathlib.Path("rgb_lib.go"); s = p.read_text()
-          old = '// #include <rgb_lib.h>\nimport "C"'
-          new = ('/*\n#cgo LDFLAGS: -lrgblibuniffi -L${SRCDIR}/lib -Wl,-rpath,${SRCDIR}/lib\n'
-                 '#include <rgb_lib.h>\n*/\nimport "C"')
-          assert s.count(old) == 1, "unexpected cgo preamble in generated rgb_lib.go"
-          p.write_text(s.replace(old, new))
-          PY
+          python3 scripts/add-cgo-ldflags.py rgb_lib.go
         shell: bash
 
       - name: Upload bindings artifact
@@ -541,7 +544,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sub-meta.outputs.branch }}
+          ref: ${{ needs.sub-meta.outputs.head_sha }}
           submodules: recursive
 
       - name: Pin submodule to target commit
@@ -566,7 +569,7 @@ jobs:
         working-directory: rgb-lib/bindings/uniffi
         env:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
-        run: cargo build --release --target ${{ matrix.target }}
+        run: cargo build --release --locked --target ${{ matrix.target }}
         shell: bash
 
       - name: Collect native library
@@ -587,9 +590,55 @@ jobs:
           path: out/${{ matrix.dest_name }}
           retention-days: 1
 
+  sub-test:
+    name: Load native library (${{ matrix.goos }}-${{ matrix.goarch }})
+    needs: [sub-meta, sub-bindings, sub-build-native]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: warp-ubuntu-latest-x64-4x
+            target: x86_64-unknown-linux-gnu
+            goos: linux
+            goarch: amd64
+            lib_name: librgblibuniffi.so
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            goos: linux
+            goarch: arm64
+            lib_name: librgblibuniffi_arm64.so
+          - os: warp-macos-26-arm64-6x
+            target: aarch64-apple-darwin
+            goos: darwin
+            goarch: arm64
+            lib_name: librgblibuniffi.dylib
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.sub-meta.outputs.head_sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Remove previous native libraries
+        run: rm -f lib/librgblibuniffi*
+      - uses: actions/download-artifact@v4
+        with:
+          name: go-bindings
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-${{ matrix.target }}
+          path: lib
+      - name: Select ARM64 library
+        if: matrix.goos == 'linux' && matrix.goarch == 'arm64'
+        run: mv lib/librgblibuniffi_arm64.so lib/librgblibuniffi.so
+      - name: Execute UniFFI initialization and native calls
+        run: bash scripts/test-native-load.sh
+
   sub-finalize:
     name: Commit bindings, libraries and tag
-    needs: [sub-meta, sub-bindings, sub-build-native]
+    needs: [sub-meta, sub-bindings, sub-build-native, sub-test]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -599,7 +648,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sub-meta.outputs.branch }}
+          ref: ${{ needs.sub-meta.outputs.head_sha }}
           submodules: recursive
           fetch-depth: 0
 
@@ -721,3 +770,10 @@ jobs:
           files: release-assets/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  verify-published-tag:
+    name: Verify the published tag
+    needs: [sub-meta, sub-release]
+    uses: ./.github/workflows/verify_release_load.yml
+    with:
+      version: ${{ needs.sub-meta.outputs.tag }}

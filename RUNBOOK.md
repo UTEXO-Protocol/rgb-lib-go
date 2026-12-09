@@ -27,24 +27,23 @@ Open the commit (or the PR → its latest/relevant commit) on
 
 ## Step 2 — Confirm it's buildable with this pipeline
 
-This pipeline does **not** set up any SSH keys or private deploy keys. It
-only works if the commit's Rust dependencies resolve entirely from
-crates.io. Run both of these — **both must print nothing**:
+This mode does not configure private repository credentials. Dependencies must
+be available from crates.io **or public Git repositories**. A
+`[patch.crates-io]` section is not, by itself, a private dependency.
+Inspect the pinned manifests and `bindings/uniffi/Cargo.lock`; private
+Git dependencies require a separately configured build path.
 
-```bash
-SHA=286baf80c9f043afb5834094adf6a7efb2dfda3e   # replace with your sha
+The installer reads the resolved `uniffi` version from that lock file:
 
-gh api "repos/RGB-Tools/rgb-lib/contents/Cargo.toml?ref=$SHA" \
-  --jq '.content' | base64 -d | grep -A5 '\[patch'
+- **0.32.0**: pinned kixelated Go generator.
+- **0.33.0**: the same pinned generator with our reviewed compatibility patch.
+- Other versions: fail before generation until support is added and tested.
 
-gh api "repos/RGB-Tools/rgb-lib/contents/bindings/uniffi/Cargo.toml?ref=$SHA" \
-  --jq '.content' | base64 -d | grep -A5 '\[patch'
-```
-
-If either prints a `[patch.crates-io]` block, **stop** — this commit
-depends on private forks and this pipeline will fail at the bindings step.
-That needs the separate `rgb-lib-bfa` download-mode pipeline instead (ask
-before improvising there).
+For the planned `v0.3.0-beta.8-upstream-dev-bfa.4` release, use source SHA
+`802e443514e42e273044d0ab8e8e30458391916f`. This source resolves UniFFI
+0.33.0 and includes pinned public Git dependencies. It requires Rust 1.94+
+(the workflow installs stable). Merge the workflow changes into
+`release/upstream` before running it manually.
 
 ## Step 3 — Pick a tag name
 
@@ -113,10 +112,11 @@ gh run list --repo UTEXO-Protocol/rgb-lib-go --workflow release.yml --limit 1
 gh run watch <run-id> --repo UTEXO-Protocol/rgb-lib-go
 ```
 
-Expect ~8-10 minutes on a cold run (no Cargo cache). You'll see these jobs
+Build duration depends on the runner and its Cargo cache. You'll see these jobs
 run: `Resolve build mode` → `Resolve submodule build context` →
 `Generate Go bindings (submodule)` + `Build native (×3, in parallel)` →
-`Commit bindings, libraries and tag` → `Create Release`. The *other* set of
+`Load native library (×3)` → `Commit bindings, libraries and tag` →
+`Create Release` → `Verify the published tag`. The *other* set of
 jobs (`Generate Go bindings`, `Build`, `Create Release` without
 "submodule") will show as grey/skipped — that's correct, that's the
 download-mode path not running.
@@ -133,7 +133,14 @@ gh api repos/UTEXO-Protocol/rgb-lib-go/commits/$TAG --jq '.files[].filename'
 #   rgb-lib, rgb_lib.go, rgb_lib.h
 ```
 
-Done — the release is at
+Before adopting the tag, confirm all native-load jobs and
+`Verify the published tag` are green. The pre-publication tests execute
+UniFFI initialization/checksums and native key round-trips without network
+access or wallet secrets. A load failure prevents tag creation. The final
+job additionally imports the exact published Go module in a clean consumer;
+its failure does not remove an already published tag.
+
+The release is at
 `https://github.com/UTEXO-Protocol/rgb-lib-go/releases/tag/<tag>`, and
 `go get github.com/UTEXO-Protocol/rgb-lib-go@<tag>` picks it up.
 
@@ -149,9 +156,9 @@ Done — the release is at
   (runs every 6h), resetting the submodule pointer back to the latest
   *official* upstream release. Harmless — your tag and Release are already
   created and don't change.
-- **Step 2's checks come back non-empty** — don't try to work around it by
-  adding secrets yourself; this pipeline is intentionally keyless. Ask
-  before extending it.
+- **Unsupported UniFFI version / checksum mismatch** — do not bypass the
+  load test. Update and test the generator against the resolved library
+  version; see `patches/README.md`.
 
 See `.github/workflows/README.md` for how the workflow's jobs fit together
 if you need to change the pipeline itself rather than just run it.
