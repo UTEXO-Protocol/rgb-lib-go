@@ -1,5 +1,4 @@
-UNIFFI_BINDGEN_GO_GIT := https://github.com/kixelated/uniffi-bindgen-go.git
-UNIFFI_BINDGEN_GO_REV := 4f79e52bd8f518e5fa4d7acff9e586aee21e12a0
+BINDGEN_INSTALL_ROOT := $(CURDIR)/.build/go-bindgen
 
 OS   := $(shell uname -s)
 ARCH := $(shell uname -m)
@@ -10,14 +9,14 @@ else
   LIB_NAME := librgblibuniffi.so
 endif
 
-.PHONY: all build-lib generate build clean
+.PHONY: all build-lib generate build test-load clean
 
 all: build-lib generate
 
 ## Build the native library from the rgb-lib submodule
 build-lib:
 	@echo "==> Building rgb-lib uniffi ($(OS)/$(ARCH))..."
-	cd rgb-lib/bindings/uniffi && cargo build --release
+	cd rgb-lib/bindings/uniffi && cargo build --release --locked
 	mkdir -p lib
 	cp rgb-lib/bindings/uniffi/target/release/$(LIB_NAME) lib/
 ifeq ($(OS),Darwin)
@@ -28,24 +27,21 @@ endif
 ## Generate Go bindings from the UDL file
 generate: build-lib
 	@echo "==> Installing uniffi-bindgen-go..."
-	cargo install --git $(UNIFFI_BINDGEN_GO_GIT) --rev $(UNIFFI_BINDGEN_GO_REV) uniffi-bindgen-go
+	bash scripts/install-go-bindgen.sh rgb-lib/bindings/uniffi "$(BINDGEN_INSTALL_ROOT)"
 	@echo "==> Generating Go bindings..."
-	(cd rgb-lib/bindings/uniffi && uniffi-bindgen-go src/rgb-lib.udl --out-dir /tmp/go-bindings)
+	(cd rgb-lib/bindings/uniffi && "$(BINDGEN_INSTALL_ROOT)/bin/uniffi-bindgen-go" src/rgb-lib.udl --out-dir /tmp/go-bindings)
 	cp $$(find /tmp/go-bindings -name "rgb_lib.go" | head -1) rgb_lib.go
 	cp $$(find /tmp/go-bindings -name "rgb_lib.h"  | head -1) rgb_lib.h
-	python3 - <<'PY'
-import pathlib
-p = pathlib.Path("rgb_lib.go"); s = p.read_text()
-old = '// #include <rgb_lib.h>\nimport "C"'
-new = ('/*\n#cgo LDFLAGS: -lrgblibuniffi -L$${SRCDIR}/lib -Wl,-rpath,$${SRCDIR}/lib\n'
-       '#include <rgb_lib.h>\n*/\nimport "C"')
-if s.count(old) == 1: p.write_text(s.replace(old, new))
-PY
+	python3 scripts/add-cgo-ldflags.py rgb_lib.go
 	@echo "==> Bindings ready: rgb_lib.go rgb_lib.h"
 
 ## Build and verify the Go package
 build:
 	CGO_ENABLED=1 go build ./...
+
+## Execute package initialization and native calls without a wallet or network
+test-load:
+	bash scripts/test-native-load.sh
 
 ## Update the submodule to latest upstream
 update-submodule:

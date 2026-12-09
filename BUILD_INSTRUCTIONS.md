@@ -1,49 +1,41 @@
 # RGB Go Bindings — Build Instructions
 
-This branch builds the native library directly from the
-[`rgb-lib`](https://github.com/RGB-Tools/rgb-lib) git submodule
-instead of downloading pre-built binaries.
+This branch builds native libraries from the public
+[RGB-Tools/rgb-lib](https://github.com/RGB-Tools/rgb-lib) submodule.
 
 ## Prerequisites
 
-- Rust toolchain (`rustup install stable`)
-- Go 1.22+
+- Rust stable (the 0.33 source requires Rust 1.94+), Cargo, C compiler
+- Go 1.22+, Python 3.11+, Git
+- Access to the public Git dependencies pinned in the source lock file
 
-## Quick start
+## Local build and load test
 
 ```bash
-git clone --recurse-submodules https://github.com/UTEXO-Protocol/rgb-lib-go.git
+git clone --branch release/upstream --recurse-submodules https://github.com/UTEXO-Protocol/rgb-lib-go.git
 cd rgb-lib-go
-make          # build native lib + generate Go bindings
-make build    # verify Go package compiles
+git -C rgb-lib fetch origin 802e443514e42e273044d0ab8e8e30458391916f
+git -C rgb-lib checkout 802e443514e42e273044d0ab8e8e30458391916f
+make build-lib   # cargo build --release --locked
+make generate    # selects the generator from the resolved UniFFI version
+make build       # compile Go package
+make test-load   # execute initialization/checksums and native calls
 ```
 
-## Individual steps
+`go build` alone does not execute UniFFI checksum checks. `make test-load`
+uses fresh test execution (`-count=1`), local native libraries, regtest keys,
+and no wallet or network services. Never use a load failure as a reason to
+turn off checksum validation.
 
-```bash
-make build-lib   # cargo build --release in rgb-lib/bindings/uniffi
-make generate    # uniffi-bindgen-go → rgb_lib.go + rgb_lib.h
-make build       # go build ./...
-```
+The installer supports UniFFI 0.32.0 and 0.33.0; unknown versions fail.
+See [patch provenance](patches/README.md) for the maintained 0.33 port.
 
-## Updating to a newer rgb-lib version
+## Release
 
-```bash
-make update-submodule     # pull latest upstream commit
-# or pin to a specific tag:
-git -C rgb-lib checkout v0.3.0-beta.8
-git add rgb-lib
-git commit -m "chore: bump rgb-lib submodule to v0.3.0-beta.8"
-# then push — CI will rebuild and commit the new bindings
-```
+Pushing this preparation branch does not publish a release. Merge it into
+`release/upstream`, then manually dispatch `release.yml` from that branch
+with `source_sha` and an unused `tag`. See [RUNBOOK.md](RUNBOOK.md).
 
-## CI
-
-The workflow (`.github/workflows/release.yml`) triggers on pushes to
-`feat/submodule-build` that update `.gitmodules` or the `rgb-lib` submodule
-pointer. It:
-
-1. Checks out with `submodules: recursive`
-2. Builds `librgblibuniffi` from source for each platform
-3. Generates Go bindings from `rgb-lib/bindings/uniffi/src/rgb-lib.udl`
-4. Commits the result back to the branch and uploads platform artifacts
+The workflow builds all three native libraries, runs load tests on matching
+Linux amd64, Linux arm64 and macOS arm64 runners, and only then commits and
+tags the result. A final job tests the exact published tag and its assets.

@@ -4,3 +4,5 @@
 # Test data
 lib_test/.env
 lib_test/data
+# Local generator installation
+.build/
