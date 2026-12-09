@@ -149,3 +149,16 @@ selects the generator from the source `bindings/uniffi/Cargo.lock`. Version
 0.32.0 uses the pinned upstream Go bindgen; 0.33.0 applies a tracked
 compatibility patch to that commit. Unknown versions fail. See
 [patches/README.md](../../patches/README.md).
+
+## Release job permissions and caches
+
+`release.yml` and `verify_release_load.yml` default to `contents: read`.
+Only the existing commit/tag/release jobs explicitly request write access.
+Read-only submodule build and test checkouts do not persist Git credentials.
+
+Both workflows declare `cache-mode: none`, which denies Actions cache reads
+and writes at the token level, including the reusable verification workflow.
+`setup-go` also has `cache: false`. This matters because the build executes
+code from a selected source revision: disabling an individual cache action
+alone would not revoke that code's access to the Actions cache service.
+Native artifacts still pass between jobs using upload/download-artifact.
