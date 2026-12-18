@@ -727,7 +727,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_ifa()
 		})
-		if checksum != 57494 {
+		if checksum != 7200 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_multisigwallet_issue_asset_ifa: UniFFI API checksum mismatch")
 		}
@@ -1195,7 +1195,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_bfa()
 		})
-		if checksum != 17523 {
+		if checksum != 64253 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_bfa: UniFFI API checksum mismatch")
 		}
@@ -1213,7 +1213,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_ifa()
 		})
-		if checksum != 45285 {
+		if checksum != 51550 {
 			// If this happens try cleaning and rebuilding your project
 			panic("rgb_lib: uniffi_rgblibuniffi_checksum_method_wallet_issue_asset_ifa: UniFFI API checksum mismatch")
 		}
@@ -2144,7 +2144,7 @@ type MultisigWalletInterface interface {
 	InspectFascia(psbt string, fasciaPath string, entropy *uint64, maxFasciaSize uint64, maxBundles uint32) (RgbInspection, error)
 	InspectPsbt(psbt string) (PsbtInspection, error)
 	IssueAssetCfa(online Online, name string, details *string, precision uint8, amounts []uint64, filePath *string) (AssetCfa, error)
-	IssueAssetIfa(online Online, ticker string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string) (AssetIfa, error)
+	IssueAssetIfa(online Online, ticker *string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string) (AssetIfa, error)
 	IssueAssetNia(online Online, ticker string, name string, precision uint8, amounts []uint64) (AssetNia, error)
 	IssueAssetUda(online Online, ticker string, name string, details *string, precision uint8, mediaFilePath *string, attachmentsFilePaths []string) (AssetUda, error)
 	ListAssets(filterAssetSchemas []AssetSchema) (Assets, error)
@@ -2588,13 +2588,13 @@ func (_self *MultisigWallet) IssueAssetCfa(online Online, name string, details *
 	}
 }
 
-func (_self *MultisigWallet) IssueAssetIfa(online Online, ticker string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string) (AssetIfa, error) {
+func (_self *MultisigWallet) IssueAssetIfa(online Online, ticker *string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string) (AssetIfa, error) {
 	_pointer := _self.ffiObject.incrementPointer("*MultisigWallet")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_rgblibuniffi_fn_method_multisigwallet_issue_asset_ifa(
-				_pointer, FfiConverterOnlineINSTANCE.Lower(online), FfiConverterStringINSTANCE.Lower(ticker), FfiConverterStringINSTANCE.Lower(name), FfiConverterUint8INSTANCE.Lower(precision), FfiConverterSequenceUint64INSTANCE.Lower(amounts), FfiConverterSequenceUint64INSTANCE.Lower(inflationAmounts), FfiConverterOptionalStringINSTANCE.Lower(rejectListUrl), _uniffiStatus),
+				_pointer, FfiConverterOnlineINSTANCE.Lower(online), FfiConverterOptionalStringINSTANCE.Lower(ticker), FfiConverterStringINSTANCE.Lower(name), FfiConverterUint8INSTANCE.Lower(precision), FfiConverterSequenceUint64INSTANCE.Lower(amounts), FfiConverterSequenceUint64INSTANCE.Lower(inflationAmounts), FfiConverterOptionalStringINSTANCE.Lower(rejectListUrl), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -3093,9 +3093,9 @@ type WalletInterface interface {
 	InflateEnd(online Online, signedPsbt string) (OperationResult, error)
 	InspectFascia(psbt string, fasciaPath string, entropy *uint64, maxFasciaSize uint64, maxBundles uint32) (RgbInspection, error)
 	InspectPsbt(psbt string) (PsbtInspection, error)
-	IssueAssetBfa(ticker string, name string, precision uint8, mintRights uint8, chainId uint64, contractAddress string, rejectListAddress *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetBfa, error)
+	IssueAssetBfa(ticker *string, name string, precision uint8, mintRights uint8, chainId uint64, contractAddress string, rejectListAddress *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetBfa, error)
 	IssueAssetCfa(name string, details *string, precision uint8, amounts []uint64, filePath *string) (AssetCfa, error)
-	IssueAssetIfa(ticker string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetIfa, error)
+	IssueAssetIfa(ticker *string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetIfa, error)
 	IssueAssetNia(ticker string, name string, precision uint8, amounts []uint64) (AssetNia, error)
 	IssueAssetUda(ticker string, name string, details *string, precision uint8, mediaFilePath *string, attachmentsFilePaths []string) (AssetUda, error)
 	Link(online Online, assetId string, linkedToContract string, feeRate uint64, minConfirmations uint8, skipContractChecks bool) (OperationResult, error)
@@ -3684,13 +3684,13 @@ func (_self *Wallet) InspectPsbt(psbt string) (PsbtInspection, error) {
 	}
 }
 
-func (_self *Wallet) IssueAssetBfa(ticker string, name string, precision uint8, mintRights uint8, chainId uint64, contractAddress string, rejectListAddress *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetBfa, error) {
+func (_self *Wallet) IssueAssetBfa(ticker *string, name string, precision uint8, mintRights uint8, chainId uint64, contractAddress string, rejectListAddress *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetBfa, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_rgblibuniffi_fn_method_wallet_issue_asset_bfa(
-				_pointer, FfiConverterStringINSTANCE.Lower(ticker), FfiConverterStringINSTANCE.Lower(name), FfiConverterUint8INSTANCE.Lower(precision), FfiConverterUint8INSTANCE.Lower(mintRights), FfiConverterUint64INSTANCE.Lower(chainId), FfiConverterStringINSTANCE.Lower(contractAddress), FfiConverterOptionalStringINSTANCE.Lower(rejectListAddress), FfiConverterBoolINSTANCE.Lower(linkRight), FfiConverterOptionalStringINSTANCE.Lower(linkedFromContract), FfiConverterBoolINSTANCE.Lower(skipContractChecks), _uniffiStatus),
+				_pointer, FfiConverterOptionalStringINSTANCE.Lower(ticker), FfiConverterStringINSTANCE.Lower(name), FfiConverterUint8INSTANCE.Lower(precision), FfiConverterUint8INSTANCE.Lower(mintRights), FfiConverterUint64INSTANCE.Lower(chainId), FfiConverterStringINSTANCE.Lower(contractAddress), FfiConverterOptionalStringINSTANCE.Lower(rejectListAddress), FfiConverterBoolINSTANCE.Lower(linkRight), FfiConverterOptionalStringINSTANCE.Lower(linkedFromContract), FfiConverterBoolINSTANCE.Lower(skipContractChecks), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -3718,13 +3718,13 @@ func (_self *Wallet) IssueAssetCfa(name string, details *string, precision uint8
 	}
 }
 
-func (_self *Wallet) IssueAssetIfa(ticker string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetIfa, error) {
+func (_self *Wallet) IssueAssetIfa(ticker *string, name string, precision uint8, amounts []uint64, inflationAmounts []uint64, rejectListUrl *string, linkRight bool, linkedFromContract *string, skipContractChecks bool) (AssetIfa, error) {
 	_pointer := _self.ffiObject.incrementPointer("*Wallet")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[*RgbLibError](FfiConverterRgbLibError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_rgblibuniffi_fn_method_wallet_issue_asset_ifa(
-				_pointer, FfiConverterStringINSTANCE.Lower(ticker), FfiConverterStringINSTANCE.Lower(name), FfiConverterUint8INSTANCE.Lower(precision), FfiConverterSequenceUint64INSTANCE.Lower(amounts), FfiConverterSequenceUint64INSTANCE.Lower(inflationAmounts), FfiConverterOptionalStringINSTANCE.Lower(rejectListUrl), FfiConverterBoolINSTANCE.Lower(linkRight), FfiConverterOptionalStringINSTANCE.Lower(linkedFromContract), FfiConverterBoolINSTANCE.Lower(skipContractChecks), _uniffiStatus),
+				_pointer, FfiConverterOptionalStringINSTANCE.Lower(ticker), FfiConverterStringINSTANCE.Lower(name), FfiConverterUint8INSTANCE.Lower(precision), FfiConverterSequenceUint64INSTANCE.Lower(amounts), FfiConverterSequenceUint64INSTANCE.Lower(inflationAmounts), FfiConverterOptionalStringINSTANCE.Lower(rejectListUrl), FfiConverterBoolINSTANCE.Lower(linkRight), FfiConverterOptionalStringINSTANCE.Lower(linkedFromContract), FfiConverterBoolINSTANCE.Lower(skipContractChecks), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -4194,7 +4194,7 @@ func (_ FfiDestroyerWallet) Destroy(value *Wallet) {
 
 type AssetBfa struct {
 	AssetId                string
-	Ticker                 string
+	Ticker                 *string
 	Name                   string
 	Details                *string
 	Precision              uint8
@@ -4209,7 +4209,7 @@ type AssetBfa struct {
 
 func (r *AssetBfa) Destroy() {
 	FfiDestroyerString{}.Destroy(r.AssetId)
-	FfiDestroyerString{}.Destroy(r.Ticker)
+	FfiDestroyerOptionalString{}.Destroy(r.Ticker)
 	FfiDestroyerString{}.Destroy(r.Name)
 	FfiDestroyerOptionalString{}.Destroy(r.Details)
 	FfiDestroyerUint8{}.Destroy(r.Precision)
@@ -4233,7 +4233,7 @@ func (c FfiConverterAssetBfa) Lift(rb RustBufferI) AssetBfa {
 func (c FfiConverterAssetBfa) Read(reader io.Reader) AssetBfa {
 	return AssetBfa{
 		FfiConverterStringINSTANCE.Read(reader),
-		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterStringINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterUint8INSTANCE.Read(reader),
@@ -4257,7 +4257,7 @@ func (c FfiConverterAssetBfa) LowerExternal(value AssetBfa) ExternalCRustBuffer 
 
 func (c FfiConverterAssetBfa) Write(writer io.Writer, value AssetBfa) {
 	FfiConverterStringINSTANCE.Write(writer, value.AssetId)
-	FfiConverterStringINSTANCE.Write(writer, value.Ticker)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.Ticker)
 	FfiConverterStringINSTANCE.Write(writer, value.Name)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.Details)
 	FfiConverterUint8INSTANCE.Write(writer, value.Precision)
@@ -4350,7 +4350,7 @@ func (_ FfiDestroyerAssetCfa) Destroy(value AssetCfa) {
 
 type AssetIfa struct {
 	AssetId                string
-	Ticker                 string
+	Ticker                 *string
 	Name                   string
 	Details                *string
 	Precision              uint8
@@ -4366,7 +4366,7 @@ type AssetIfa struct {
 
 func (r *AssetIfa) Destroy() {
 	FfiDestroyerString{}.Destroy(r.AssetId)
-	FfiDestroyerString{}.Destroy(r.Ticker)
+	FfiDestroyerOptionalString{}.Destroy(r.Ticker)
 	FfiDestroyerString{}.Destroy(r.Name)
 	FfiDestroyerOptionalString{}.Destroy(r.Details)
 	FfiDestroyerUint8{}.Destroy(r.Precision)
@@ -4391,7 +4391,7 @@ func (c FfiConverterAssetIfa) Lift(rb RustBufferI) AssetIfa {
 func (c FfiConverterAssetIfa) Read(reader io.Reader) AssetIfa {
 	return AssetIfa{
 		FfiConverterStringINSTANCE.Read(reader),
-		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterStringINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterUint8INSTANCE.Read(reader),
@@ -4416,7 +4416,7 @@ func (c FfiConverterAssetIfa) LowerExternal(value AssetIfa) ExternalCRustBuffer 
 
 func (c FfiConverterAssetIfa) Write(writer io.Writer, value AssetIfa) {
 	FfiConverterStringINSTANCE.Write(writer, value.AssetId)
-	FfiConverterStringINSTANCE.Write(writer, value.Ticker)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.Ticker)
 	FfiConverterStringINSTANCE.Write(writer, value.Name)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.Details)
 	FfiConverterUint8INSTANCE.Write(writer, value.Precision)
@@ -4885,14 +4885,14 @@ func (_ FfiDestroyerBurnBeginResult) Destroy(value BurnBeginResult) {
 }
 
 type BurnDetails struct {
-	FasciaPath       string
+	FasciaPath       *string
 	MinConfirmations uint8
 	Entropy          uint64
 	BurnReason       *string
 }
 
 func (r *BurnDetails) Destroy() {
-	FfiDestroyerString{}.Destroy(r.FasciaPath)
+	FfiDestroyerOptionalString{}.Destroy(r.FasciaPath)
 	FfiDestroyerUint8{}.Destroy(r.MinConfirmations)
 	FfiDestroyerUint64{}.Destroy(r.Entropy)
 	FfiDestroyerOptionalString{}.Destroy(r.BurnReason)
@@ -4908,7 +4908,7 @@ func (c FfiConverterBurnDetails) Lift(rb RustBufferI) BurnDetails {
 
 func (c FfiConverterBurnDetails) Read(reader io.Reader) BurnDetails {
 	return BurnDetails{
-		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterUint8INSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
@@ -4924,7 +4924,7 @@ func (c FfiConverterBurnDetails) LowerExternal(value BurnDetails) ExternalCRustB
 }
 
 func (c FfiConverterBurnDetails) Write(writer io.Writer, value BurnDetails) {
-	FfiConverterStringINSTANCE.Write(writer, value.FasciaPath)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.FasciaPath)
 	FfiConverterUint8INSTANCE.Write(writer, value.MinConfirmations)
 	FfiConverterUint64INSTANCE.Write(writer, value.Entropy)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.BurnReason)
@@ -5317,13 +5317,13 @@ func (_ FfiDestroyerInflateBeginResult) Destroy(value InflateBeginResult) {
 }
 
 type InflateDetails struct {
-	FasciaPath       string
+	FasciaPath       *string
 	MinConfirmations uint8
 	Entropy          uint64
 }
 
 func (r *InflateDetails) Destroy() {
-	FfiDestroyerString{}.Destroy(r.FasciaPath)
+	FfiDestroyerOptionalString{}.Destroy(r.FasciaPath)
 	FfiDestroyerUint8{}.Destroy(r.MinConfirmations)
 	FfiDestroyerUint64{}.Destroy(r.Entropy)
 }
@@ -5338,7 +5338,7 @@ func (c FfiConverterInflateDetails) Lift(rb RustBufferI) InflateDetails {
 
 func (c FfiConverterInflateDetails) Read(reader io.Reader) InflateDetails {
 	return InflateDetails{
-		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterUint8INSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
 	}
@@ -5353,7 +5353,7 @@ func (c FfiConverterInflateDetails) LowerExternal(value InflateDetails) External
 }
 
 func (c FfiConverterInflateDetails) Write(writer io.Writer, value InflateDetails) {
-	FfiConverterStringINSTANCE.Write(writer, value.FasciaPath)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.FasciaPath)
 	FfiConverterUint8INSTANCE.Write(writer, value.MinConfirmations)
 	FfiConverterUint64INSTANCE.Write(writer, value.Entropy)
 }
@@ -5597,13 +5597,13 @@ func (_ FfiDestroyerLinkBeginResult) Destroy(value LinkBeginResult) {
 }
 
 type LinkDetails struct {
-	FasciaPath       string
+	FasciaPath       *string
 	MinConfirmations uint8
 	Entropy          uint64
 }
 
 func (r *LinkDetails) Destroy() {
-	FfiDestroyerString{}.Destroy(r.FasciaPath)
+	FfiDestroyerOptionalString{}.Destroy(r.FasciaPath)
 	FfiDestroyerUint8{}.Destroy(r.MinConfirmations)
 	FfiDestroyerUint64{}.Destroy(r.Entropy)
 }
@@ -5618,7 +5618,7 @@ func (c FfiConverterLinkDetails) Lift(rb RustBufferI) LinkDetails {
 
 func (c FfiConverterLinkDetails) Read(reader io.Reader) LinkDetails {
 	return LinkDetails{
-		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterUint8INSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
 	}
@@ -5633,7 +5633,7 @@ func (c FfiConverterLinkDetails) LowerExternal(value LinkDetails) ExternalCRustB
 }
 
 func (c FfiConverterLinkDetails) Write(writer io.Writer, value LinkDetails) {
-	FfiConverterStringINSTANCE.Write(writer, value.FasciaPath)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.FasciaPath)
 	FfiConverterUint8INSTANCE.Write(writer, value.MinConfirmations)
 	FfiConverterUint64INSTANCE.Write(writer, value.Entropy)
 }
@@ -6458,7 +6458,7 @@ type PsbtInspection struct {
 	Outputs        []PsbtOutputInfo
 	TotalInputSat  uint64
 	TotalOutputSat uint64
-	FeeSat         uint64
+	FeeSat         *uint64
 	SignatureCount uint16
 	SizeVbytes     uint64
 }
@@ -6469,7 +6469,7 @@ func (r *PsbtInspection) Destroy() {
 	FfiDestroyerSequencePsbtOutputInfo{}.Destroy(r.Outputs)
 	FfiDestroyerUint64{}.Destroy(r.TotalInputSat)
 	FfiDestroyerUint64{}.Destroy(r.TotalOutputSat)
-	FfiDestroyerUint64{}.Destroy(r.FeeSat)
+	FfiDestroyerOptionalUint64{}.Destroy(r.FeeSat)
 	FfiDestroyerUint16{}.Destroy(r.SignatureCount)
 	FfiDestroyerUint64{}.Destroy(r.SizeVbytes)
 }
@@ -6489,7 +6489,7 @@ func (c FfiConverterPsbtInspection) Read(reader io.Reader) PsbtInspection {
 		FfiConverterSequencePsbtOutputInfoINSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
-		FfiConverterUint64INSTANCE.Read(reader),
+		FfiConverterOptionalUint64INSTANCE.Read(reader),
 		FfiConverterUint16INSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
 	}
@@ -6509,7 +6509,7 @@ func (c FfiConverterPsbtInspection) Write(writer io.Writer, value PsbtInspection
 	FfiConverterSequencePsbtOutputInfoINSTANCE.Write(writer, value.Outputs)
 	FfiConverterUint64INSTANCE.Write(writer, value.TotalInputSat)
 	FfiConverterUint64INSTANCE.Write(writer, value.TotalOutputSat)
-	FfiConverterUint64INSTANCE.Write(writer, value.FeeSat)
+	FfiConverterOptionalUint64INSTANCE.Write(writer, value.FeeSat)
 	FfiConverterUint16INSTANCE.Write(writer, value.SignatureCount)
 	FfiConverterUint64INSTANCE.Write(writer, value.SizeVbytes)
 }
@@ -7409,14 +7409,14 @@ func (_ FfiDestroyerSendBeginResult) Destroy(value SendBeginResult) {
 }
 
 type SendDetails struct {
-	FasciaPath       string
+	FasciaPath       *string
 	MinConfirmations uint8
 	Entropy          uint64
 	IsDonation       bool
 }
 
 func (r *SendDetails) Destroy() {
-	FfiDestroyerString{}.Destroy(r.FasciaPath)
+	FfiDestroyerOptionalString{}.Destroy(r.FasciaPath)
 	FfiDestroyerUint8{}.Destroy(r.MinConfirmations)
 	FfiDestroyerUint64{}.Destroy(r.Entropy)
 	FfiDestroyerBool{}.Destroy(r.IsDonation)
@@ -7432,7 +7432,7 @@ func (c FfiConverterSendDetails) Lift(rb RustBufferI) SendDetails {
 
 func (c FfiConverterSendDetails) Read(reader io.Reader) SendDetails {
 	return SendDetails{
-		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterUint8INSTANCE.Read(reader),
 		FfiConverterUint64INSTANCE.Read(reader),
 		FfiConverterBoolINSTANCE.Read(reader),
@@ -7448,7 +7448,7 @@ func (c FfiConverterSendDetails) LowerExternal(value SendDetails) ExternalCRustB
 }
 
 func (c FfiConverterSendDetails) Write(writer io.Writer, value SendDetails) {
-	FfiConverterStringINSTANCE.Write(writer, value.FasciaPath)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.FasciaPath)
 	FfiConverterUint8INSTANCE.Write(writer, value.MinConfirmations)
 	FfiConverterUint64INSTANCE.Write(writer, value.Entropy)
 	FfiConverterBoolINSTANCE.Write(writer, value.IsDonation)
