@@ -62,7 +62,8 @@ and skips `generate`/`build`/`release` (the download-mode jobs):
    reintroduce it)
 3. `sub-build-native` builds all three native libraries in parallel
    (`x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` via cross-gcc,
-   `aarch64-apple-darwin` on a macOS runner) — no caching, ~5-7 min per
+   `aarch64-apple-darwin` on a macOS runner), with `bdk_electrum` patched by
+   `scripts/patch-bdk-electrum.sh` — no caching, ~5-7 min per
    target on a cold run
 4. `sub-test` executes initialization/checksums and native calls on matching
    Linux amd64, Linux arm64 and macOS arm64 runners. It uses only artifacts

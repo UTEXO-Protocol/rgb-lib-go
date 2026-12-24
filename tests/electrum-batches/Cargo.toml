@@ -1,0 +1,15 @@
+[package]
+name = "electrum-batches"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# scripts/patch-bdk-electrum.sh puts the patched crate here.
+[dev-dependencies]
+bdk_electrum = { path = "../../.build/bdk_electrum", default-features = false, features = ["use-rustls-ring"] }
+serde_json = "=1.0.145"
+
+[lib]
+path = "lib.rs"
+
+[workspace]
