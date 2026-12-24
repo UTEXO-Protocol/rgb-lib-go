@@ -1,0 +1,58 @@
+--- a/src/bdk_electrum_client.rs
++++ b/src/bdk_electrum_client.rs
+@@ -16,6 +16,10 @@
+ 
+ /// We include a chain suffix of a certain length for the purpose of robustness.
+ const CHAIN_SUFFIX_LENGTH: u32 = 8;
++
++/// How many headers or Merkle proofs one batch asks for. A server may answer a batch only once all of
++/// it is ready, so a batch has to be ready within the client's read timeout.
++const ANCHOR_BATCH_SIZE: usize = 25;
+ 
+ /// Wrapper around an [`electrum_client::ElectrumApi`] which includes an internal in-memory
+ /// transaction cache to avoid re-fetching already downloaded transactions.
+@@ -553,15 +557,19 @@
+             }
+ 
+             if !missing_heights.is_empty() {
+-                let headers = self.inner.batch_block_header(missing_heights.clone())?;
+-                for (height, header) in missing_heights.into_iter().zip(headers) {
+-                    height_to_hash.insert(height, header.block_hash());
+-                    cache.insert(height, header);
++                for heights in missing_heights.chunks(ANCHOR_BATCH_SIZE) {
++                    let headers = self.inner.batch_block_header(heights.to_vec())?;
++                    for (&height, header) in heights.iter().zip(headers) {
++                        height_to_hash.insert(height, header.block_hash());
++                        cache.insert(height, header);
++                    }
+                 }
+             }
+         }
+ 
+-        // Check our anchor cache and queue up any proofs we still need.
++        // Check our anchor cache and queue up any proofs we still need, each once: a transaction is
++        // listed for every script it touches.
++        let mut queued = HashSet::new();
+         {
+             let anchor_cache = self.anchor_cache.lock().unwrap();
+             for &(txid, height) in txs_with_heights {
+@@ -569,14 +577,17 @@
+                 let hash = height_to_hash[&h];
+                 if let Some(anchor) = anchor_cache.get(&(txid, hash)) {
+                     results.push((txid, *anchor));
+-                } else {
++                } else if queued.insert((txid, height)) {
+                     to_fetch.push((txid, height));
+                 }
+             }
+         }
+ 
+         // Fetch merkle proofs.
+-        let proofs = self.inner.batch_transaction_get_merkle(to_fetch.iter())?;
++        let mut proofs = Vec::with_capacity(to_fetch.len());
++        for batch in to_fetch.chunks(ANCHOR_BATCH_SIZE) {
++            proofs.extend(self.inner.batch_transaction_get_merkle(batch)?);
++        }
+ 
+         // Validate each proof, retrying once for each stale header.
+         for ((txid, height), proof) in to_fetch.into_iter().zip(proofs.into_iter()) {

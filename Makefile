@@ -9,13 +9,14 @@ else
   LIB_NAME := librgblibuniffi.so
 endif
 
-.PHONY: all build-lib generate build test-load clean
+.PHONY: all build-lib generate build test-electrum-patch test-load clean
 
 all: build-lib generate
 
 ## Build the native library from the rgb-lib submodule
 build-lib:
 	@echo "==> Building rgb-lib uniffi ($(OS)/$(ARCH))..."
+	bash scripts/patch-bdk-electrum.sh rgb-lib/bindings/uniffi
 	cd rgb-lib/bindings/uniffi && cargo build --release --locked
 	mkdir -p lib
 	cp rgb-lib/bindings/uniffi/target/release/$(LIB_NAME) lib/
@@ -38,6 +39,11 @@ generate: build-lib
 ## Build and verify the Go package
 build:
 	CGO_ENABLED=1 go build ./...
+
+## Test the bdk_electrum patch against a fake Electrum server
+test-electrum-patch:
+	bash scripts/patch-bdk-electrum.sh rgb-lib/bindings/uniffi
+	cd tests/electrum-batches && cargo test --locked
 
 ## Execute package initialization and native calls without a wallet or network
 test-load:

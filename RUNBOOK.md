@@ -157,6 +157,8 @@ The release is at
   (runs every 6h), resetting the submodule pointer back to the latest
   *official* upstream release. Harmless — your tag and Release are already
   created and don't change.
+- **No patch for bdk_electrum** - the commit resolves another `bdk_electrum`
+  release. Port or drop the patch first; see `patches/README.md`.
 - **Unsupported UniFFI version / checksum mismatch** — do not bypass the
   load test. Update and test the generator against the resolved library
   version; see `patches/README.md`.

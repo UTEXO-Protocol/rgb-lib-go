@@ -16,7 +16,7 @@ git clone --branch release/upstream --recurse-submodules https://github.com/UTEX
 cd rgb-lib-go
 git -C rgb-lib fetch origin 802e443514e42e273044d0ab8e8e30458391916f
 git -C rgb-lib checkout 802e443514e42e273044d0ab8e8e30458391916f
-make build-lib   # cargo build --release --locked
+make build-lib   # patches bdk_electrum, then cargo build --release --locked
 make generate    # selects the generator from the resolved UniFFI version
 make build       # compile Go package
 make test-load   # execute initialization/checksums and native calls

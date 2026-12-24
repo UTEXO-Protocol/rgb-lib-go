@@ -580,6 +580,16 @@ jobs:
           sudo apt-get install -y gcc-aarch64-linux-gnu
         shell: bash
 
+      - name: Patch bdk_electrum
+        run: bash scripts/patch-bdk-electrum.sh rgb-lib/bindings/uniffi
+        shell: bash
+
+      - name: Test the bdk_electrum patch
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        working-directory: tests/electrum-batches
+        run: cargo test --locked
+        shell: bash
+
       - name: Build native library
         working-directory: rgb-lib/bindings/uniffi
         env:
@@ -766,6 +776,7 @@ jobs:
             ## Go bindings for rgb-lib
 
             Built from source: rgb-lib@${{ needs.sub-meta.outputs.source_sha }} (submodule build — no mirrored release downloaded, no private deploy keys needed).
+            The native libraries use bdk_electrum with the patch from `patches/`.
 
             ### Installation
 

@@ -6,3 +6,5 @@ lib_test/.env
 lib_test/data
 # Local generator installation
 .build/
+# Rust test build
+tests/electrum-batches/target/
